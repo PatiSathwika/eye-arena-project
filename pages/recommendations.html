@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eye Arena – Recommendations</title>
+<link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+<aside class="sidebar" id="sidebar"></aside>
+<div class="header" id="header"></div>
+<main class="main">
+
+<div style="margin-bottom:24px">
+  <div style="font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;margin-bottom:6px">💡 AI Recommendations</div>
+  <p style="font-size:0.88rem;color:var(--text-muted)">Personalized eye health tips based on your latest scan results.</p>
+</div>
+
+<!-- STATUS BANNER -->
+<div style="background:linear-gradient(135deg,#0f172a,#1e3a5f);border-radius:20px;padding:24px 28px;margin-bottom:24px;display:flex;align-items:center;gap:20px;color:#fff">
+  <div style="font-size:3rem">🏆</div>
+  <div style="flex:1">
+    <div style="font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;margin-bottom:4px">Your Eye Health is Excellent!</div>
+    <div style="color:rgba(255,255,255,0.6);font-size:0.88rem">Overall Score: 87/100 — Keep following these personalized tips to maintain great eye health.</div>
+  </div>
+  <div style="text-align:right">
+    <div style="font-family:'Syne',sans-serif;font-size:2.5rem;font-weight:800;color:#0ea5e9">87</div>
+    <div style="font-size:0.75rem;color:rgba(255,255,255,0.5)">/100 Score</div>
+  </div>
+</div>
+
+<!-- PRIORITY TIPS -->
+<div style="margin-bottom:24px">
+  <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:16px">🔴 Priority Recommendations</div>
+  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px">
+
+    <div style="background:rgba(255,255,255,0.9);border:1px solid rgba(14,165,233,0.15);border-radius:18px;padding:22px;border-left:4px solid #0ea5e9">
+      <div style="display:flex;align-items:flex-start;gap:14px">
+        <div style="width:48px;height:48px;background:rgba(14,165,233,0.1);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0">⏱️</div>
+        <div>
+          <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.95rem;margin-bottom:6px">Follow the 20-20-20 Rule</div>
+          <div style="font-size:0.83rem;color:var(--text-muted);line-height:1.6;margin-bottom:12px">Every <strong>20 minutes</strong>, look at something <strong>20 feet away</strong> for <strong>20 seconds</strong>. This is the single most effective way to reduce digital eye strain.</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <span style="background:rgba(14,165,233,0.08);color:#0369a1;padding:3px 10px;border-radius:20px;font-size:0.75rem;font-weight:600">Screen Users</span>
+            <span style="background:rgba(14,165,233,0.08);color:#0369a1;padding:3px 10px;border-radius:20px;font-size:0.75rem;font-weight:600">Daily Practice</span>
+          </div>
+        </div>
+      </div>
+      <div id="timer2020" style="margin-top:14px;background:rgba(14,165,233,0.06);border-radius:10px;padding:12px;text-align:center">
+        <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:6px">Next Break In</div>
+        <div style="font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:var(--primary)" id="breakCountdown">20:00</div>
+        <button onclick="toggle2020()" class="btn btn-primary" id="breakBtn" style="margin-top:8px;font-size:0.78rem;padding:6px 16px">▶ Start Timer</button>
+      </div>
+    </div>
+
+    <div style="background:rgba(255,255,255,0.9);border:1px solid rgba(16,185,129,0.15);border-radius:18px;padding:22px;border-left:4px solid #10b981">
+      <div style="display:flex;align-items:flex-start;gap:14px">
+        <div style="width:48px;height:48px;background:rgba(16,185,129,0.1);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0">👁️</div>
+        <div>
+          <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.95rem;margin-bottom:6px">Daily Blink Exercises</div>
+          <div style="font-size:0.83rem;color:var(--text-muted);line-height:1.6;margin-bottom:12px">Perform <strong>10 slow, deliberate blinks</strong> every hour. This resets your tear film and keeps eyes moist throughout the day.</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <span style="background:rgba(16,185,129,0.08);color:#047857;padding:3px 10px;border-radius:20px;font-size:0.75rem;font-weight:600">Dry Eye Prevention</span>
+            <span style="background:rgba(16,185,129,0.08);color:#047857;padding:3px 10px;border-radius:20px;font-size:0.75rem;font-weight:600">Hourly</span>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:14px">
+        <a href="therapy.html" class="btn btn-primary" style="display:block;text-align:center;font-size:0.82rem;padding:8px">🏋️ Open Blink Training Exercise</a>
+      </div>
+    </div>
+
+    <div style="background:rgba(255,255,255,0.9);border:1px solid rgba(245,158,11,0.15);border-radius:18px;padding:22px;border-left:4px solid #f59e0b">
+      <div style="display:flex;align-items:flex-start;gap:14px">
+        <div style="width:48px;height:48px;background:rgba(245,158,11,0.1);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0">💧</div>
+        <div>
+          <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.95rem;margin-bottom:6px">Stay Hydrated</div>
+          <div style="font-size:0.83rem;color:var(--text-muted);line-height:1.6;margin-bottom:12px">Drink <strong>8–10 glasses of water</strong> daily. Dehydration is a leading cause of dry eyes, blurred vision, and eye strain.</div>
+          <div id="waterTracker" style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
+            <!-- filled by JS -->
+          </div>
+          <button onclick="addWater()" class="btn btn-secondary" style="margin-top:10px;font-size:0.78rem;padding:6px 14px">+ Add Glass</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:rgba(255,255,255,0.9);border:1px solid rgba(99,102,241,0.15);border-radius:18px;padding:22px;border-left:4px solid #6366f1">
+      <div style="display:flex;align-items:flex-start;gap:14px">
+        <div style="width:48px;height:48px;background:rgba(99,102,241,0.1);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0">🌙</div>
+        <div>
+          <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.95rem;margin-bottom:6px">Screen-Free Bedtime</div>
+          <div style="font-size:0.83rem;color:var(--text-muted);line-height:1.6;margin-bottom:12px">Avoid screens for at least <strong>1 hour before bed</strong>. Blue light disrupts melatonin production and causes eye strain during sleep.</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <span style="background:rgba(99,102,241,0.08);color:#4338ca;padding:3px 10px;border-radius:20px;font-size:0.75rem;font-weight:600">Sleep Quality</span>
+            <span style="background:rgba(99,102,241,0.08);color:#4338ca;padding:3px 10px;border-radius:20px;font-size:0.75rem;font-weight:600">Night Routine</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MORE TIPS -->
+<div style="margin-bottom:24px">
+  <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:16px">💡 Additional Tips for You</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+    <div class="tip-card" style="background:rgba(255,255,255,0.9);border:1px solid var(--border);border-radius:14px;padding:18px;transition:all 0.3s">
+      <div style="font-size:1.8rem;margin-bottom:10px">🥕</div>
+      <div style="font-weight:700;font-size:0.88rem;margin-bottom:6px">Eat for Your Eyes</div>
+      <div style="font-size:0.78rem;color:var(--text-muted);line-height:1.6">Foods rich in Vitamin A, C, E and Omega-3 fatty acids (carrots, spinach, salmon) support retinal health and reduce dry eye risk.</div>
+    </div>
+    <div class="tip-card" style="background:rgba(255,255,255,0.9);border:1px solid var(--border);border-radius:14px;padding:18px">
+      <div style="font-size:1.8rem;margin-bottom:10px">🕶️</div>
+      <div style="font-weight:700;font-size:0.88rem;margin-bottom:6px">Wear UV Protection</div>
+      <div style="font-size:0.78rem;color:var(--text-muted);line-height:1.6">Protect eyes from UV radiation. Long-term UV exposure increases risk of cataracts and macular degeneration. Wear sunglasses outdoors.</div>
+    </div>
+    <div class="tip-card" style="background:rgba(255,255,255,0.9);border:1px solid var(--border);border-radius:14px;padding:18px">
+      <div style="font-size:1.8rem;margin-bottom:10px">💡</div>
+      <div style="font-weight:700;font-size:0.88rem;margin-bottom:6px">Optimize Your Lighting</div>
+      <div style="font-size:0.78rem;color:var(--text-muted);line-height:1.6">Work in well-lit environments. Avoid placing screens in front of windows. Use warm lighting at night to reduce strain on your eyes.</div>
+    </div>
+    <div class="tip-card" style="background:rgba(255,255,255,0.9);border:1px solid var(--border);border-radius:14px;padding:18px">
+      <div style="font-size:1.8rem;margin-bottom:10px">📏</div>
+      <div style="font-weight:700;font-size:0.88rem;margin-bottom:6px">Screen Distance</div>
+      <div style="font-size:0.78rem;color:var(--text-muted);line-height:1.6">Keep your monitor 50–70 cm away from your eyes. Position it slightly below eye level to reduce strain on neck and eye muscles.</div>
+    </div>
+    <div class="tip-card" style="background:rgba(255,255,255,0.9);border:1px solid var(--border);border-radius:14px;padding:18px">
+      <div style="font-size:1.8rem;margin-bottom:10px">🏃</div>
+      <div style="font-weight:700;font-size:0.88rem;margin-bottom:6px">Stay Active</div>
+      <div style="font-size:0.78rem;color:var(--text-muted);line-height:1.6">Regular exercise improves blood circulation to the eyes. Even 30 minutes of daily walking can reduce risk of glaucoma significantly.</div>
+    </div>
+    <div class="tip-card" style="background:rgba(255,255,255,0.9);border:1px solid var(--border);border-radius:14px;padding:18px">
+      <div style="font-size:1.8rem;margin-bottom:10px">🩺</div>
+      <div style="font-weight:700;font-size:0.88rem;margin-bottom:6px">Annual Eye Check</div>
+      <div style="font-size:0.78rem;color:var(--text-muted);line-height:1.6">Schedule a comprehensive eye exam every year with a licensed ophthalmologist. Early detection is key for conditions like glaucoma and diabetic retinopathy.</div>
+    </div>
+  </div>
+</div>
+
+<!-- DAILY SCHEDULE -->
+<div class="card">
+  <div class="card-title" style="margin-bottom:16px">📅 Recommended Daily Eye Care Schedule</div>
+  <div style="display:flex;flex-direction:column;gap:0">
+    <div style="display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid rgba(14,165,233,0.08)">
+      <div style="width:60px;font-family:'Syne',sans-serif;font-weight:700;color:var(--primary);font-size:0.88rem;flex-shrink:0">Morning</div>
+      <div style="width:40px;height:40px;background:rgba(14,165,233,0.08);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0">☀️</div>
+      <div><div style="font-weight:600;font-size:0.9rem">Eye Scan + Hydration</div><div style="font-size:0.78rem;color:var(--text-muted)">Start your day with a quick eye scan and 2 glasses of water</div></div>
+      <a href="livescan.html" class="btn btn-primary" style="margin-left:auto;font-size:0.78rem;padding:6px 14px;flex-shrink:0">Start Scan</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid rgba(14,165,233,0.08)">
+      <div style="width:60px;font-family:'Syne',sans-serif;font-weight:700;color:#10b981;font-size:0.88rem;flex-shrink:0">10 AM</div>
+      <div style="width:40px;height:40px;background:rgba(16,185,129,0.08);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0">👁️</div>
+      <div><div style="font-weight:600;font-size:0.9rem">Blink Training (5 min)</div><div style="font-size:0.78rem;color:var(--text-muted)">10 slow blinks, rest eyes for 20 seconds on distant object</div></div>
+      <a href="therapy.html" class="btn btn-secondary" style="margin-left:auto;font-size:0.78rem;padding:6px 14px;flex-shrink:0">Open Therapy</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid rgba(14,165,233,0.08)">
+      <div style="width:60px;font-family:'Syne',sans-serif;font-weight:700;color:#f59e0b;font-size:0.88rem;flex-shrink:0">Midday</div>
+      <div style="width:40px;height:40px;background:rgba(245,158,11,0.08);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0">⏱️</div>
+      <div><div style="font-weight:600;font-size:0.9rem">20-20-20 Break</div><div style="font-size:0.78rem;color:var(--text-muted)">Look 20 feet away for 20 seconds after every 20 minutes of screen time</div></div>
+      <div style="margin-left:auto;font-size:0.78rem;font-weight:700;color:#f59e0b;flex-shrink:0">Every 20 min</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid rgba(14,165,233,0.08)">
+      <div style="width:60px;font-family:'Syne',sans-serif;font-weight:700;color:#8b5cf6;font-size:0.88rem;flex-shrink:0">3 PM</div>
+      <div style="width:40px;height:40px;background:rgba(139,92,246,0.08);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0">∞</div>
+      <div><div style="font-weight:600;font-size:0.9rem">Eye Therapy Session</div><div style="font-size:0.78rem;color:var(--text-muted)">Infinity tracking or circular movement for 5 minutes</div></div>
+      <a href="therapy.html" class="btn btn-secondary" style="margin-left:auto;font-size:0.78rem;padding:6px 14px;flex-shrink:0">Open Therapy</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:16px;padding:14px 0">
+      <div style="width:60px;font-family:'Syne',sans-serif;font-weight:700;color:#0ea5e9;font-size:0.88rem;flex-shrink:0">Evening</div>
+      <div style="width:40px;height:40px;background:rgba(14,165,233,0.08);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0">📊</div>
+      <div><div style="font-weight:600;font-size:0.9rem">Review Health Report</div><div style="font-size:0.78rem;color:var(--text-muted)">Check your daily eye health score and download your report</div></div>
+      <a href="report.html" class="btn btn-primary" style="margin-left:auto;font-size:0.78rem;padding:6px 14px;flex-shrink:0">View Report</a>
+    </div>
+  </div>
+</div>
+
+</main>
+<div id="chatbotContainer"></div>
+<script src="../js/shared.js"></script>
+<script>
+document.getElementById('sidebar').innerHTML = renderSidebar('recommend');
+document.getElementById('header').innerHTML = renderHeader('Recommendations','Personalized AI-powered eye health tips');
+document.getElementById('chatbotContainer').innerHTML = renderChatbot();
+
+// Water tracker
+let waterCount = 0;
+function renderWater(){
+  const tracker = document.getElementById('waterTracker');
+  tracker.innerHTML = '';
+  for(let i=0;i<10;i++){
+    const d=document.createElement('div');
+    d.style.cssText=`width:28px;height:36px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;cursor:pointer;transition:all 0.2s;background:${i<waterCount?'rgba(14,165,233,0.2)':'#f1f5f9'};border:1.5px solid ${i<waterCount?'#0ea5e9':'#e2e8f0'}`;
+    d.textContent='💧';
+    d.style.opacity=i<waterCount?'1':'0.3';
+    tracker.appendChild(d);
+  }
+}
+function addWater(){ if(waterCount<10){waterCount++;renderWater();} }
+renderWater();
+
+// 20-20-20 timer
+let breakRunning=false, breakTime=1200, breakInterval=null;
+function toggle2020(){
+  if(breakRunning){ clearInterval(breakInterval); breakRunning=false; document.getElementById('breakBtn').textContent='▶ Start Timer'; return; }
+  breakRunning=true; document.getElementById('breakBtn').textContent='■ Pause';
+  breakInterval=setInterval(()=>{
+    breakTime--;
+    const m=Math.floor(breakTime/60), s=breakTime%60;
+    document.getElementById('breakCountdown').textContent=m+':'+s.toString().padStart(2,'0');
+    if(breakTime<=0){
+      clearInterval(breakInterval);
+      document.getElementById('breakCountdown').textContent='Break!';
+      if(typeof Notification!=='undefined'){new Notification('Eye Break Time!',{body:'Take a 20-second break for your eyes'});}
+      setTimeout(()=>{breakTime=1200;breakRunning=false;document.getElementById('breakBtn').textContent='▶ Start Timer';renderCountdown();},5000);
+    }
+  },1000);
+}
+function renderCountdown(){const m=Math.floor(breakTime/60),s=breakTime%60;document.getElementById('breakCountdown').textContent=m+':'+s.toString().padStart(2,'0');}
+
+// Hover effects on tip cards
+document.querySelectorAll('.tip-card').forEach(c=>{
+  c.addEventListener('mouseenter',()=>{c.style.transform='translateY(-4px)';c.style.boxShadow='0 12px 30px rgba(14,165,233,0.1)';c.style.borderColor='rgba(14,165,233,0.25)';});
+  c.addEventListener('mouseleave',()=>{c.style.transform='';c.style.boxShadow='';c.style.borderColor='';});
+});
+</script>
+</body>
+</html>

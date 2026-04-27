@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eye Arena – Vision Test</title>
+<link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+<aside class="sidebar" id="sidebar"></aside>
+<div class="header" id="header"></div>
+<main class="main">
+
+<div style="display:grid;grid-template-columns:1fr 300px;gap:20px">
+
+  <!-- TEST AREA -->
+  <div style="display:flex;flex-direction:column;gap:20px">
+    <div class="card" id="testCard">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+        <div>
+          <div class="card-title">🔤 Vision Clarity Test</div>
+          <p style="font-size:0.8rem;color:var(--text-muted)">Read the letters shown and type or click them below</p>
+        </div>
+        <div style="display:flex;gap:10px">
+          <button class="btn btn-primary" id="startVisionBtn" onclick="startVision()">▶ Start Test</button>
+          <button class="btn btn-secondary" onclick="resetVision()">↺ Reset</button>
+        </div>
+      </div>
+
+      <!-- Timer -->
+      <div id="timerRow" style="display:none;margin-bottom:20px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:0.85rem">
+          <span>Time Remaining</span><strong id="timerDisplay" style="color:var(--primary)">30s</strong>
+        </div>
+        <div class="timer-bar"><div class="timer-fill" id="timerFill" style="width:100%"></div></div>
+      </div>
+
+      <!-- Letter Display -->
+      <div id="letterDisplay" style="min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#f8fafc,#f0f9ff);border-radius:16px;margin-bottom:20px;border:2px solid rgba(14,165,233,0.1)">
+        <div id="levelTag" style="font-size:0.75rem;color:var(--text-muted);margin-bottom:16px;font-weight:600">SNELLEN VISION TEST</div>
+        <div id="letterRow" style="font-family:'Syne',sans-serif;font-weight:800;letter-spacing:8px;color:#1e293b;transition:font-size 0.5s" class="letters-placeholder">E F P T O Z</div>
+        <div id="startMsg" style="color:var(--text-muted);font-size:0.9rem;margin-top:20px">Press Start Test to begin</div>
+      </div>
+
+      <!-- Input area -->
+      <div id="inputArea" style="display:none">
+        <label style="font-size:0.85rem;font-weight:600;display:block;margin-bottom:10px">Type what you see:</label>
+        <div style="display:flex;gap:10px;margin-bottom:16px">
+          <input type="text" id="userInput" maxlength="8" placeholder="e.g. EFPTOZ" style="flex:1;padding:12px 16px;border:1.5px solid var(--border);border-radius:12px;font-size:1.1rem;font-family:'Syne',sans-serif;font-weight:700;letter-spacing:4px;text-transform:uppercase;outline:none;color:var(--text)" oninput="this.value=this.value.toUpperCase()">
+          <button class="btn btn-primary" onclick="checkAnswer()">✓ Submit</button>
+        </div>
+        <!-- Letter buttons -->
+        <div id="letterBtns" style="display:flex;flex-wrap:wrap;gap:8px">
+          <!-- filled by JS -->
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div id="results" style="display:none">
+        <div id="resultBox" style="border-radius:16px;padding:28px;text-align:center;margin-top:8px"></div>
+      </div>
+    </div>
+
+    <!-- PROGRESS -->
+    <div class="card" id="progressCard" style="display:none">
+      <div class="card-title" style="margin-bottom:16px">📈 Test Progress</div>
+      <div id="progressRows" style="display:flex;flex-direction:column;gap:10px"></div>
+    </div>
+  </div>
+
+  <!-- SIDE INFO -->
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <div class="card">
+      <div class="card-title" style="margin-bottom:14px">📊 Current Score</div>
+      <div style="text-align:center;padding:16px 0">
+        <div style="font-family:'Syne',sans-serif;font-size:3rem;font-weight:800;color:var(--primary)" id="scoreDisplay">--</div>
+        <div style="font-size:0.8rem;color:var(--text-muted)">Vision Clarity Score</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;justify-content:space-between;font-size:0.82rem"><span>Correct Answers</span><strong id="correctCount" style="color:#10b981">0</strong></div>
+        <div style="display:flex;justify-content:space-between;font-size:0.82rem"><span>Total Tested</span><strong id="totalCount" style="color:var(--primary)">0</strong></div>
+        <div style="display:flex;justify-content:space-between;font-size:0.82rem"><span>Current Level</span><strong id="currentLevel" style="color:#f59e0b">--</strong></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="margin-bottom:12px">📏 Vision Levels</div>
+      <div style="display:flex;flex-direction:column;gap:8px;font-size:0.8rem">
+        <div id="lv1" style="padding:8px 12px;border-radius:8px;background:#f1f5f9;display:flex;justify-content:space-between"><span>Level 1</span><span style="color:#10b981">20/200 (Giant)</span></div>
+        <div id="lv2" style="padding:8px 12px;border-radius:8px;background:#f1f5f9;display:flex;justify-content:space-between"><span>Level 2</span><span style="color:#10b981">20/100 (Large)</span></div>
+        <div id="lv3" style="padding:8px 12px;border-radius:8px;background:#f1f5f9;display:flex;justify-content:space-between"><span>Level 3</span><span style="color:#f59e0b">20/70 (Medium)</span></div>
+        <div id="lv4" style="padding:8px 12px;border-radius:8px;background:#f1f5f9;display:flex;justify-content:space-between"><span>Level 4</span><span style="color:#f59e0b">20/50 (Small)</span></div>
+        <div id="lv5" style="padding:8px 12px;border-radius:8px;background:#f1f5f9;display:flex;justify-content:space-between"><span>Level 5</span><span style="color:#ef4444">20/20 (Tiny)</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="margin-bottom:12px">ℹ️ Instructions</div>
+      <div style="font-size:0.82rem;color:var(--text-muted);line-height:1.7">
+        <p>1. Sit about <strong>50–60 cm</strong> from your screen</p>
+        <p>2. Cover one eye at a time</p>
+        <p>3. Read each row of letters aloud</p>
+        <p>4. Type what you see or use the letter buttons</p>
+        <p>5. Test lasts <strong>30 seconds per level</strong></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+<div id="chatbotContainer"></div>
+<script src="../js/shared.js"></script>
+<script>
+document.getElementById('sidebar').innerHTML = renderSidebar('vision');
+document.getElementById('header').innerHTML = renderHeader('Vision Test','Snellen-style visual acuity assessment');
+document.getElementById('chatbotContainer').innerHTML = renderChatbot();
+
+const LETTERS = 'EFPTOZ LPEDFC PECFD EDFCZP FELOPZD'.split(' ');
+const SIZES = [80, 60, 44, 32, 22];
+const LEVEL_NAMES = ['20/200', '20/100', '20/70', '20/50', '20/20'];
+
+let currentLevel = 0, timer = null, timeLeft = 30;
+let correct = 0, total = 0, testActive = false;
+const history = [];
+
+function startVision() {
+  currentLevel = 0; correct = 0; total = 0; history.length = 0;
+  document.getElementById('startVisionBtn').disabled = true;
+  document.getElementById('progressCard').style.display = 'block';
+  document.getElementById('results').style.display = 'none';
+  document.getElementById('inputArea').style.display = 'block';
+  document.getElementById('timerRow').style.display = 'block';
+  document.getElementById('startMsg').style.display = 'none';
+  testActive = true;
+  showLevel();
+  startTimer();
+}
+
+function showLevel() {
+  const letters = LETTERS[currentLevel];
+  const size = SIZES[currentLevel];
+  document.getElementById('letterRow').textContent = letters;
+  document.getElementById('letterRow').style.fontSize = size + 'px';
+  document.getElementById('levelTag').textContent = `LEVEL ${currentLevel + 1} — ${LEVEL_NAMES[currentLevel]}`;
+  document.getElementById('currentLevel').textContent = `Level ${currentLevel + 1}`;
+  updateLevelHighlight();
+  buildLetterBtns(letters);
+  document.getElementById('userInput').value = '';
+  document.getElementById('userInput').focus();
+}
+
+function buildLetterBtns(letters) {
+  const all = 'EFPTOZ LPEDFC'.replace(/ /g,'').split('').filter((v,i,a)=>a.indexOf(v)===i);
+  document.getElementById('letterBtns').innerHTML = all.map(l=>`
+    <button onclick="appendLetter('${l}')" style="padding:10px 16px;background:#f1f5f9;border:1px solid var(--border);border-radius:8px;font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;cursor:pointer;transition:all 0.15s" onmouseover="this.style.background='#e0f2fe'" onmouseout="this.style.background='#f1f5f9'">${l}</button>
+    <button onclick="clearInput()" style="padding:10px 16px;background:#fee2e2;border:1px solid #fecaca;border-radius:8px;font-size:0.85rem;cursor:pointer;color:#ef4444;font-weight:600">⌫ Clear</button>
+  `).join('').replace(/<button onclick="clearInput\(\)".*?<\/button>/g,'') + `<button onclick="clearInput()" style="padding:10px 16px;background:#fee2e2;border:1px solid #fecaca;border-radius:8px;font-size:0.85rem;cursor:pointer;color:#ef4444;font-weight:600">⌫</button>`;
+  document.getElementById('letterBtns').innerHTML = all.map(l=>`<button onclick="appendLetter('${l}')" class="lbtn">${l}</button>`).join('') + `<button onclick="clearInput()" style="padding:10px 14px;background:#fee2e2;border:1px solid #fecaca;border-radius:8px;font-size:0.9rem;cursor:pointer;color:#ef4444;font-weight:700">⌫</button>`;
+  document.querySelectorAll('.lbtn').forEach(b=>b.style.cssText='padding:10px 16px;background:#f1f5f9;border:1px solid var(--border);border-radius:8px;font-family:Syne,sans-serif;font-weight:700;font-size:1rem;cursor:pointer');
+}
+
+function appendLetter(l){ document.getElementById('userInput').value += l; }
+function clearInput(){ document.getElementById('userInput').value = ''; }
+
+function checkAnswer() {
+  if (!testActive) return;
+  const userAnswer = document.getElementById('userInput').value.trim().toUpperCase().replace(/ /g,'');
+  const correct_answer = LETTERS[currentLevel].replace(/ /g,'');
+  total++;
+
+  let matchCount = 0;
+  const minLen = Math.min(userAnswer.length, correct_answer.length);
+  for (let i = 0; i < minLen; i++) if (userAnswer[i] === correct_answer[i]) matchCount++;
+  const accuracy = correct_answer.length ? Math.round(matchCount / correct_answer.length * 100) : 0;
+
+  history.push({level: currentLevel+1, expected: correct_answer, given: userAnswer, score: accuracy});
+  if (accuracy >= 60) correct++;
+
+  updateProgress();
+  document.getElementById('userInput').value = '';
+  document.getElementById('correctCount').textContent = correct;
+  document.getElementById('totalCount').textContent = total;
+  document.getElementById('scoreDisplay').textContent = Math.round(correct/total*100) + '%';
+
+  if (currentLevel < LETTERS.length - 1) {
+    currentLevel++;
+    showLevel();
+  } else {
+    endTest();
+  }
+}
+
+function startTimer() {
+  timeLeft = 30;
+  document.getElementById('timerDisplay').textContent = timeLeft + 's';
+  document.getElementById('timerFill').style.width = '100%';
+  timer = setInterval(() => {
+    timeLeft--;
+    document.getElementById('timerDisplay').textContent = timeLeft + 's';
+    document.getElementById('timerFill').style.width = (timeLeft/30*100) + '%';
+    if (timeLeft <= 0) { clearInterval(timer); endTest(); }
+  }, 1000);
+}
+
+function endTest() {
+  testActive = false;
+  clearInterval(timer);
+  document.getElementById('inputArea').style.display = 'none';
+  const score = total > 0 ? Math.round(correct/total*100) : 0;
+  let grade, color, msg;
+  if (score >= 90) { grade='Excellent'; color='#10b981'; msg='Your vision clarity is outstanding! Keep up the good work.'; }
+  else if (score >= 70) { grade='Good'; color='#0ea5e9'; msg='Good vision clarity. Minor improvements may help.'; }
+  else if (score >= 50) { grade='Fair'; color='#f59e0b'; msg='Fair vision. Consider consulting an eye care professional.'; }
+  else { grade='Needs Attention'; color='#ef4444'; msg='Your vision clarity needs attention. Please see an eye doctor.'; }
+
+  document.getElementById('results').style.display = 'block';
+  document.getElementById('resultBox').innerHTML = `
+    <div style="font-size:3rem;margin-bottom:12px">🎯</div>
+    <div style="font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:${color}">${score}%</div>
+    <div style="font-size:1.1rem;font-weight:700;color:${color};margin-bottom:8px">${grade}</div>
+    <div style="color:var(--text-muted);font-size:0.9rem;line-height:1.6;max-width:360px;margin:0 auto 20px">${msg}</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;max-width:320px;margin:0 auto">
+      <div style="background:rgba(14,165,233,0.08);border-radius:10px;padding:12px"><div style="font-weight:800;color:var(--primary)">${correct}/${total}</div><div style="font-size:0.72rem;color:var(--text-muted)">Correct</div></div>
+      <div style="background:rgba(16,185,129,0.08);border-radius:10px;padding:12px"><div style="font-weight:800;color:#10b981">${score}%</div><div style="font-size:0.72rem;color:var(--text-muted)">Score</div></div>
+      <div style="background:rgba(99,102,241,0.08);border-radius:10px;padding:12px"><div style="font-weight:800;color:#6366f1">Level ${currentLevel}</div><div style="font-size:0.72rem;color:var(--text-muted)">Reached</div></div>
+    </div>
+    <button onclick="startVision()" class="btn btn-primary" style="margin-top:20px">Try Again</button>
+  `;
+  document.getElementById('resultBox').style.background = `rgba(${color==='#10b981'?'16,185,129':color==='#0ea5e9'?'14,165,233':color==='#f59e0b'?'245,158,11':'239,68,68'},0.06)`;
+  document.getElementById('resultBox').style.border = `1px solid ${color}30`;
+  document.getElementById('startVisionBtn').disabled = false;
+}
+
+function updateProgress() {
+  document.getElementById('progressRows').innerHTML = history.map(h=>`
+    <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:${h.score>=60?'rgba(16,185,129,0.06)':'rgba(239,68,68,0.06)'};border-radius:10px;border:1px solid ${h.score>=60?'rgba(16,185,129,0.2)':'rgba(239,68,68,0.2)'}">
+      <div style="font-weight:700;font-size:0.82rem;color:var(--text-muted)">Lv${h.level}</div>
+      <div style="flex:1;font-family:'Syne',sans-serif;font-weight:700;letter-spacing:3px">${h.expected}</div>
+      <div style="font-family:'Syne',sans-serif;font-weight:700;letter-spacing:3px;color:${h.score>=60?'#10b981':'#ef4444'}">${h.given||'--'}</div>
+      <div style="font-weight:800;color:${h.score>=60?'#10b981':'#ef4444'};min-width:40px;text-align:right">${h.score}%</div>
+    </div>`).join('');
+}
+
+function updateLevelHighlight() {
+  for(let i=1;i<=5;i++){
+    const el=document.getElementById('lv'+i);
+    el.style.background=i===currentLevel+1?'rgba(14,165,233,0.1)':'#f1f5f9';
+    el.style.border=i===currentLevel+1?'1.5px solid rgba(14,165,233,0.3)':'none';
+  }
+}
+
+function resetVision() {
+  clearInterval(timer); testActive=false;
+  document.getElementById('startVisionBtn').disabled=false;
+  document.getElementById('timerRow').style.display='none';
+  document.getElementById('inputArea').style.display='none';
+  document.getElementById('results').style.display='none';
+  document.getElementById('progressCard').style.display='none';
+  document.getElementById('letterRow').textContent='E F P T O Z';
+  document.getElementById('letterRow').style.fontSize='80px';
+  document.getElementById('startMsg').style.display='block';
+  document.getElementById('levelTag').textContent='SNELLEN VISION TEST';
+  document.getElementById('scoreDisplay').textContent='--';
+  document.getElementById('correctCount').textContent='0';
+  document.getElementById('totalCount').textContent='0';
+  document.getElementById('currentLevel').textContent='--';
+  currentLevel=0; correct=0; total=0; history.length=0;
+}
+</script>
+</body>
+</html>

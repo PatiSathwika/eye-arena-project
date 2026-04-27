@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eye Arena – Eye Therapy</title>
+<link rel="stylesheet" href="../css/dashboard.css">
+<style>
+.therapy-canvas-area{width:100%;height:160px;background:linear-gradient(135deg,#0f172a,#1e293b);border-radius:12px;position:relative;overflow:hidden}
+.therapy-canvas-area canvas{position:absolute;top:0;left:0;width:100%;height:100%}
+/* Fullscreen exercise */
+.fs-overlay{position:fixed;inset:0;background:#0f172a;z-index:600;display:none;flex-direction:column;align-items:center;justify-content:flex-start}
+.fs-overlay.open{display:flex}
+.fs-header{width:100%;display:flex;align-items:center;justify-content:space-between;padding:20px 30px;border-bottom:1px solid rgba(255,255,255,0.08)}
+.fs-title{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:#fff;display:flex;align-items:center;gap:12px}
+.fs-instruction{color:rgba(255,255,255,0.5);font-size:0.88rem;max-width:500px;text-align:center}
+.fs-controls{display:flex;align-items:center;gap:16px}
+.fs-timer{background:linear-gradient(135deg,#0ea5e9,#2563eb);color:#fff;padding:8px 20px;border-radius:24px;font-family:'Syne',sans-serif;font-weight:800;font-size:1rem}
+.fs-canvas-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:20px;width:100%}
+.fs-canvas-wrap canvas{max-width:100%;max-height:100%;border-radius:16px}
+.fs-footer{padding:20px 30px;text-align:center;color:rgba(255,255,255,0.4);font-size:0.82rem}
+.fs-msg{background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.3);color:#10b981;padding:10px 24px;border-radius:20px;font-weight:600;font-size:0.9rem;display:none;margin-bottom:12px}
+</style>
+</head>
+<body>
+<aside class="sidebar" id="sidebar"></aside>
+<div class="header" id="header"></div>
+<main class="main">
+
+<div style="margin-bottom:20px">
+  <div style="font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;margin-bottom:6px">🏋️ Eye Therapy Exercises</div>
+  <p style="font-size:0.88rem;color:var(--text-muted)">6 therapeutic exercises to strengthen, relax and train your eyes. Click any card to open in full screen.</p>
+</div>
+
+<div class="therapy-grid">
+
+  <!-- CARD 1: MOVING DOT TRACKING -->
+  <div class="therapy-card">
+    <div class="therapy-header"><span style="font-size:1.3rem">🎯</span><h3>Moving Dot Tracking</h3></div>
+    <div class="therapy-canvas-area"><canvas id="c1"></canvas></div>
+    <div class="therapy-controls">
+      <div class="therapy-instruction">Follow the moving dot with your eyes without moving your head.</div>
+      <div class="therapy-timer" id="t1">⏱ 30s</div>
+      <div class="therapy-row">
+        <button class="btn btn-primary" onclick="openExercise(1)">▶ Start</button>
+        <button class="btn btn-secondary" onclick="stopExercise(1)">■ Stop</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 2: FOCUS SHIFT -->
+  <div class="therapy-card">
+    <div class="therapy-header"><span style="font-size:1.3rem">🔵</span><h3>Focus Shift</h3></div>
+    <div class="therapy-canvas-area"><canvas id="c2"></canvas></div>
+    <div class="therapy-controls">
+      <div class="therapy-instruction">Focus on the NEAR dot, then the FAR dot alternately.</div>
+      <div class="therapy-timer" id="t2">⏱ 30s</div>
+      <div class="therapy-row">
+        <button class="btn btn-primary" onclick="openExercise(2)">▶ Start</button>
+        <button class="btn btn-secondary" onclick="stopExercise(2)">■ Stop</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 3: CIRCULAR MOVEMENT -->
+  <div class="therapy-card">
+    <div class="therapy-header"><span style="font-size:1.3rem">🔵</span><h3>Circular Eye Movement</h3></div>
+    <div class="therapy-canvas-area"><canvas id="c3"></canvas></div>
+    <div class="therapy-controls">
+      <div class="therapy-instruction">Follow the dot in a full circle with your eyes.</div>
+      <div class="therapy-timer" id="t3">⏱ 30s</div>
+      <div class="therapy-row">
+        <button class="btn btn-primary" onclick="openExercise(3)">▶ Start</button>
+        <button class="btn btn-secondary" onclick="stopExercise(3)">■ Stop</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 4: BLINK TRAINING -->
+  <div class="therapy-card">
+    <div class="therapy-header"><span style="font-size:1.3rem">👁️</span><h3>Blink Training</h3></div>
+    <div class="therapy-canvas-area"><canvas id="c4"></canvas></div>
+    <div class="therapy-controls">
+      <div class="therapy-instruction">Blink slowly and fully each time the eye icon appears. Blink count: <strong id="blinkCnt">0</strong></div>
+      <div class="therapy-timer" id="t4">⏱ 30s</div>
+      <div class="therapy-row">
+        <button class="btn btn-primary" onclick="openExercise(4)">▶ Start</button>
+        <button class="btn btn-secondary" onclick="stopExercise(4)">■ Stop</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 5: INFINITY TRACKING -->
+  <div class="therapy-card">
+    <div class="therapy-header"><span style="font-size:1.3rem">∞</span><h3>Infinity Tracking</h3></div>
+    <div class="therapy-canvas-area"><canvas id="c5"></canvas></div>
+    <div class="therapy-controls">
+      <div class="therapy-instruction">Follow the infinity ∞ path with your eyes. Smooth looping motion.</div>
+      <div class="therapy-timer" id="t5">⏱ 40s</div>
+      <div class="therapy-row">
+        <button class="btn btn-primary" onclick="openExercise(5)">▶ Start</button>
+        <button class="btn btn-secondary" onclick="stopExercise(5)">■ Stop</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 6: TARGET POP GAME -->
+  <div class="therapy-card">
+    <div class="therapy-header"><span style="font-size:1.3rem">🎯</span><h3>Target Pop Game</h3></div>
+    <div class="therapy-canvas-area"><canvas id="c6" style="cursor:crosshair"></canvas></div>
+    <div class="therapy-controls">
+      <div class="therapy-instruction">Click the targets quickly! Score: <strong id="gameScore">0</strong> | Reaction: <strong id="gameReact">--</strong></div>
+      <div class="therapy-timer" id="t6">⏱ 30s</div>
+      <div class="therapy-row">
+        <button class="btn btn-primary" onclick="openExercise(6)">▶ Start</button>
+        <button class="btn btn-secondary" onclick="stopExercise(6)">■ Stop</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+</main>
+
+<!-- FULLSCREEN EXERCISE OVERLAY -->
+<div class="fs-overlay" id="fsOverlay">
+  <div class="fs-header">
+    <div class="fs-title" id="fsTitle">Exercise</div>
+    <div class="fs-controls">
+      <div class="fs-timer" id="fsTimer">30s</div>
+      <button onclick="stopExercise(currentEx);closeFS()" style="background:rgba(255,255,255,0.1);border:none;color:#fff;padding:8px 16px;border-radius:8px;cursor:pointer;font-weight:600">✕ Close</button>
+    </div>
+  </div>
+  <div style="color:rgba(255,255,255,0.5);font-size:0.88rem;padding:12px 30px;text-align:center" id="fsInstruction"></div>
+  <div class="fs-msg" id="fsMsg">🎉 Great job! Your eye muscles are warming up!</div>
+  <div class="fs-canvas-wrap">
+    <canvas id="fsCanvas" style="cursor:default"></canvas>
+  </div>
+  <div class="fs-footer">👁️ Keep your head still — move only your eyes</div>
+</div>
+
+<div id="chatbotContainer"></div>
+<script src="../js/shared.js"></script>
+<script>
+document.getElementById('sidebar').innerHTML = renderSidebar('therapy');
+document.getElementById('header').innerHTML = renderHeader('Eye Therapy','6 therapeutic eye exercises');
+document.getElementById('chatbotContainer').innerHTML = renderChatbot();
+
+let currentEx = 0;
+const timers = {}; const anims = {};
+let blinkCntVal = 0, gameScoreVal = 0;
+
+const exercises = [
+  {id:1, title:'🎯 Moving Dot Tracking', instruction:'Follow the glowing dot with your eyes. Do not move your head.', duration:30},
+  {id:2, title:'🔵 Focus Shift', instruction:'Focus on the highlighted dot when it glows. Switch every 2 seconds.', duration:30},
+  {id:3, title:'⭕ Circular Eye Movement', instruction:'Follow the dot in smooth circles. Clockwise then counter-clockwise.', duration:30},
+  {id:4, title:'👁️ Blink Training', instruction:'Blink slowly and fully each time the eye appears. Helps reduce dry eyes.', duration:30},
+  {id:5, title:'∞ Infinity Tracking', instruction:'Follow the smooth infinity path with your eyes. Keep a relaxed pace.', duration:40},
+  {id:6, title:'🎯 Target Pop Game', instruction:'Click the targets as fast as you can! Improves reaction time and focus.', duration:30},
+];
+
+// Mini preview animations (small canvas in cards)
+function initPreviews() {
+  [1,2,3,4,5,6].forEach(id=>{
+    const c=document.getElementById('c'+id);
+    if(!c)return;
+    c.width=c.parentElement.offsetWidth||300;
+    c.height=160;
+    drawPreview(id, Date.now());
+  });
+}
+
+function drawPreview(id, start) {
+  const c=document.getElementById('c'+id);
+  if(!c)return;
+  const ctx=c.getContext('2d');
+  const W=c.width,H=c.height;
+  const t=(Date.now()-start)/1000;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='#0f172a'; ctx.fillRect(0,0,W,H);
+
+  // Mini grid
+  ctx.strokeStyle='rgba(14,165,233,0.08)'; ctx.lineWidth=0.5;
+  for(let x=0;x<W;x+=20){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+  for(let y=0;y<H;y+=20){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+
+  if(id===1){ // Moving dot
+    const patterns=['lr','rl','tb','zz'];
+    const px=W/2+Math.cos(t*1.5)*W*0.36;
+    const py=H/2+Math.sin(t*0.8)*H*0.3;
+    drawGlowDot(ctx,px,py,'#0ea5e9',12);
+  } else if(id===2){ // Focus shift
+    const near=[W*0.3,H/2], far=[W*0.7,H/2];
+    const showNear=Math.floor(t/2)%2===0;
+    drawGlowDot(ctx,near[0],near[1],showNear?'#0ea5e9':'rgba(14,165,233,0.2)',showNear?14:6);
+    drawGlowDot(ctx,far[0],far[1],!showNear?'#06b6d4':'rgba(6,182,212,0.2)',!showNear?14:6);
+    ctx.fillStyle='rgba(255,255,255,0.3)'; ctx.font='9px DM Sans'; ctx.textAlign='center';
+    ctx.fillText('NEAR',near[0],near[1]+24); ctx.fillText('FAR',far[0],far[1]+24);
+  } else if(id===3){ // Circular
+    const cx=W/2,cy=H/2,r=Math.min(W,H)*0.3;
+    ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.strokeStyle='rgba(14,165,233,0.2)'; ctx.lineWidth=1.5; ctx.stroke();
+    const angle=t*1.5;
+    drawGlowDot(ctx,cx+Math.cos(angle)*r,cy+Math.sin(angle)*r,'#0ea5e9',12);
+  } else if(id===4){ // Blink
+    const phase=Math.sin(t*0.8);
+    const eyeH=H*0.2*(0.5+phase*0.5);
+    const eyeW=W*0.22;
+    ctx.beginPath(); ctx.ellipse(W/2,H/2,eyeW,Math.max(2,eyeH),0,0,Math.PI*2);
+    ctx.fillStyle='rgba(14,165,233,0.3)'; ctx.fill();
+    ctx.strokeStyle='#0ea5e9'; ctx.lineWidth=2; ctx.stroke();
+    // Pupil
+    ctx.beginPath(); ctx.arc(W/2,H/2,eyeH*0.5,0,Math.PI*2);
+    ctx.fillStyle='#0ea5e9'; ctx.fill();
+  } else if(id===5){ // Infinity
+    const a=t*0.8;
+    const ix=W/2+Math.cos(a)*W*0.3/(1+Math.sin(a)*Math.sin(a));
+    const iy=H/2+Math.sin(a)*Math.cos(a)*H*0.3/(1+Math.sin(a)*Math.sin(a));
+    // Draw path
+    ctx.beginPath();
+    for(let i=0;i<200;i++){
+      const s=i/200*Math.PI*2;
+      const px2=W/2+Math.cos(s)*W*0.3/(1+Math.sin(s)*Math.sin(s));
+      const py2=H/2+Math.sin(s)*Math.cos(s)*H*0.3/(1+Math.sin(s)*Math.sin(s));
+      i===0?ctx.moveTo(px2,py2):ctx.lineTo(px2,py2);
+    }
+    ctx.strokeStyle='rgba(14,165,233,0.2)'; ctx.lineWidth=1.5; ctx.stroke();
+    drawGlowDot(ctx,ix,iy,'#06b6d4',12);
+  } else if(id===6){ // Target pop
+    if(!c._targets){c._targets=[{x:W*0.3,y:H*0.4},{x:W*0.7,y:H*0.6}];}
+    c._targets.forEach(tg=>{
+      const grd=ctx.createRadialGradient(tg.x,tg.y,0,tg.x,tg.y,20);
+      grd.addColorStop(0,'rgba(239,68,68,0.8)'); grd.addColorStop(1,'rgba(239,68,68,0)');
+      ctx.beginPath(); ctx.arc(tg.x,tg.y,20,0,Math.PI*2); ctx.fillStyle=grd; ctx.fill();
+      ctx.beginPath(); ctx.arc(tg.x,tg.y,10,0,Math.PI*2); ctx.fillStyle='#ef4444'; ctx.fill();
+      // Ring animation
+      const ring=((t*60)%60)/60;
+      ctx.beginPath(); ctx.arc(tg.x,tg.y,10+ring*20,0,Math.PI*2);
+      ctx.strokeStyle=`rgba(239,68,68,${1-ring})`; ctx.lineWidth=2; ctx.stroke();
+    });
+  }
+
+  anims[id]=requestAnimationFrame(()=>drawPreview(id,start));
+}
+
+function drawGlowDot(ctx,x,y,color,r){
+  const g=ctx.createRadialGradient(x,y,0,x,y,r*2.5);
+  g.addColorStop(0,color);g.addColorStop(1,'transparent');
+  ctx.beginPath();ctx.arc(x,y,r*2.5,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();
+  ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();
+}
+
+// ─── FULLSCREEN EXERCISE ───
+let fsRunning=false, fsTimer=null, fsTime=0, fsAnim=null;
+let fsBlinkCount=0, fsGameScore=0, fsTargets=[];
+
+function openExercise(id){
+  currentEx=id;
+  const ex=exercises[id-1];
+  document.getElementById('fsOverlay').classList.add('open');
+  document.getElementById('fsTitle').textContent=ex.title;
+  document.getElementById('fsInstruction').textContent=ex.instruction;
+  document.getElementById('fsMsg').style.display='none';
+  fsBlinkCount=0; fsGameScore=0; fsTargets=[];
+
+  const canvas=document.getElementById('fsCanvas');
+  canvas.onclick=null;
+  if(id===6){ canvas.style.cursor='crosshair'; canvas.onclick=handleGameClick; }
+  else canvas.style.cursor='default';
+
+  fsTime=ex.duration;
+  document.getElementById('fsTimer').textContent=fsTime+'s';
+
+  // Set canvas size to window
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight-160;
+
+  fsRunning=true;
+  fsTimer=setInterval(()=>{
+    fsTime--;
+    document.getElementById('fsTimer').textContent=fsTime+'s';
+    if(fsTime<=0){ clearInterval(fsTimer); fsRunning=false; showCompletion(); }
+  },1000);
+  runFS(id);
+}
+
+function runFS(id){
+  if(!document.getElementById('fsOverlay').classList.contains('open'))return;
+  const canvas=document.getElementById('fsCanvas');
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width,H=canvas.height;
+  const t=Date.now()/1000;
+  ctx.clearRect(0,0,W,H);
+
+  // Background
+  ctx.fillStyle='#0f172a'; ctx.fillRect(0,0,W,H);
+  // Grid
+  ctx.strokeStyle='rgba(14,165,233,0.06)';ctx.lineWidth=1;
+  for(let x=0;x<W;x+=50){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+  for(let y=0;y<H;y+=50){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+
+  if(id===1){ // Moving dot tracking – multiple patterns
+    const period=8;
+    const phase=(t%period)/period;
+    let px,py;
+    if(phase<0.25){px=W*0.1+phase*4*(W*0.8);py=H/2;}
+    else if(phase<0.5){px=W*0.9-(phase-0.25)*4*W*0.8;py=H/2;}
+    else if(phase<0.75){px=W/2;py=H*0.1+(phase-0.5)*4*H*0.8;}
+    else{px=W*0.2+Math.cos(t*2)*W*0.25;py=H/2+Math.sin(t*2)*H*0.2;}
+    // Trail
+    for(let i=0;i<8;i++){
+      const tp=(Date.now()-i*50)/1000;
+      const alpha=(8-i)/8*0.3;
+      drawFSDot(ctx,px-i*3,py,`rgba(14,165,233,${alpha})`,8-i);
+    }
+    drawFSDot(ctx,px,py,'#0ea5e9',20);
+    // Center crosshair
+    ctx.strokeStyle='rgba(255,255,255,0.05)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(W/2,0);ctx.lineTo(W/2,H);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(0,H/2);ctx.lineTo(W,H/2);ctx.stroke();
+
+  } else if(id===2){ // Focus shift
+    const showNear=Math.floor(t/2)%2===0;
+    const nearX=W*0.25,farX=W*0.75,cy2=H/2;
+    // Connection line
+    ctx.beginPath();ctx.moveTo(nearX,cy2);ctx.lineTo(farX,cy2);
+    ctx.strokeStyle='rgba(255,255,255,0.05)';ctx.lineWidth=2;ctx.stroke();
+    drawFSDot(ctx,nearX,cy2,showNear?'#0ea5e9':'rgba(14,165,233,0.2)',showNear?30:12);
+    drawFSDot(ctx,farX,cy2,!showNear?'#06b6d4':'rgba(6,182,212,0.2)',!showNear?30:12);
+    ctx.fillStyle='rgba(255,255,255,0.4)';ctx.font='bold 16px Syne,sans-serif';ctx.textAlign='center';
+    ctx.fillText('NEAR',nearX,cy2+60); ctx.fillText('FAR',farX,cy2+60);
+    ctx.fillStyle=showNear?'#0ea5e9':'#06b6d4';ctx.font='bold 14px Syne,sans-serif';
+    ctx.fillText(showNear?'Focus here ↙':'Focus here ↘',W/2,cy2-60);
+
+  } else if(id===3){ // Circular
+    const cx=W/2,cy=H/2,r=Math.min(W,H)*0.35;
+    // Circle path
+    ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);
+    ctx.strokeStyle='rgba(14,165,233,0.15)';ctx.lineWidth=3;ctx.stroke();
+    // Direction arrows
+    for(let i=0;i<8;i++){
+      const a=i/8*Math.PI*2;
+      const ax=cx+Math.cos(a)*r, ay=cy+Math.sin(a)*r;
+      ctx.fillStyle='rgba(14,165,233,0.2)';ctx.beginPath();ctx.arc(ax,ay,4,0,Math.PI*2);ctx.fill();
+    }
+    const angle=t*1.2;
+    drawFSDot(ctx,cx+Math.cos(angle)*r,cy+Math.sin(angle)*r,'#0ea5e9',24);
+    // CW/CCW label
+    ctx.fillStyle='rgba(255,255,255,0.3)';ctx.font='14px DM Sans';ctx.textAlign='center';
+    ctx.fillText('Clockwise ↻',cx,cy+r+40);
+
+  } else if(id===4){ // Blink training
+    const bphase=Math.sin(t*Math.PI/4);
+    const eyeOpen=bphase>0;
+    const eyeH=Math.max(4,H*0.18*Math.abs(bphase));
+    const cx=W/2,cy=H/2,ew=W*0.18;
+    ctx.beginPath();ctx.ellipse(cx,cy,ew,eyeH,0,0,Math.PI*2);
+    const ef=ctx.createRadialGradient(cx,cy,0,cx,cy,ew);
+    ef.addColorStop(0,'rgba(14,165,233,0.6)');ef.addColorStop(1,'rgba(14,165,233,0.1)');
+    ctx.fillStyle=ef;ctx.fill();
+    ctx.strokeStyle='#0ea5e9';ctx.lineWidth=3;ctx.stroke();
+    if(eyeOpen){ ctx.beginPath();ctx.arc(cx,cy,eyeH*0.55,0,Math.PI*2);ctx.fillStyle='#1e293b';ctx.fill(); ctx.beginPath();ctx.arc(cx,cy,eyeH*0.25,0,Math.PI*2);ctx.fillStyle='#0ea5e9';ctx.fill(); }
+    const msg=eyeOpen?'👁️ OPEN – Keep eyes open':'😌 BLINK – Close slowly';
+    ctx.fillStyle=eyeOpen?'#0ea5e9':'#06b6d4';ctx.font='bold 20px Syne,sans-serif';ctx.textAlign='center';
+    ctx.fillText(msg,cx,cy+H*0.22);
+    if(!eyeOpen&&bphase<-0.9&&Math.floor(t/4)!==Math.floor((t-0.016)/4)){fsBlinkCount++;}
+    ctx.fillStyle='rgba(255,255,255,0.5)';ctx.font='16px DM Sans';ctx.textAlign='center';
+    ctx.fillText('Blinks: '+fsBlinkCount,cx,60);
+
+  } else if(id===5){ // Infinity tracking
+    const a2=t*0.7;
+    const ix=W/2+Math.cos(a2)*W*0.3/(1+Math.sin(a2)*Math.sin(a2));
+    const iy=H/2+Math.sin(a2)*Math.cos(a2)*H*0.32/(1+Math.sin(a2)*Math.sin(a2));
+    ctx.beginPath();
+    for(let i=0;i<400;i++){
+      const s=i/400*Math.PI*2;
+      const px=W/2+Math.cos(s)*W*0.3/(1+Math.sin(s)*Math.sin(s));
+      const py=H/2+Math.sin(s)*Math.cos(s)*H*0.32/(1+Math.sin(s)*Math.sin(s));
+      i===0?ctx.moveTo(px,py):ctx.lineTo(px,py);
+    }
+    ctx.closePath();ctx.strokeStyle='rgba(14,165,233,0.2)';ctx.lineWidth=3;ctx.stroke();
+    for(let i=0;i<6;i++){
+      const s=a2-i*0.2;
+      const tx=W/2+Math.cos(s)*W*0.3/(1+Math.sin(s)*Math.sin(s));
+      const ty=H/2+Math.sin(s)*Math.cos(s)*H*0.32/(1+Math.sin(s)*Math.sin(s));
+      drawFSDot(ctx,tx,ty,`rgba(6,182,212,${(6-i)/6*0.4})`,8-i);
+    }
+    drawFSDot(ctx,ix,iy,'#06b6d4',24);
+
+  } else if(id===6){ // Target pop game
+    // Manage targets
+    if(fsTargets.length<3&&Math.random()<0.03){
+      fsTargets.push({x:60+Math.random()*(W-120),y:60+Math.random()*(H-120),born:Date.now(),r:20+Math.random()*20});
+    }
+    fsTargets=fsTargets.filter(tg=>(Date.now()-tg.born)<1000);
+    fsTargets.forEach(tg=>{
+      const age=(Date.now()-tg.born)/1000;
+      const alpha=1-age;
+      const grd=ctx.createRadialGradient(tg.x,tg.y,0,tg.x,tg.y,tg.r*1.5);
+      grd.addColorStop(0,`rgba(239,68,68,${alpha*0.8})`);grd.addColorStop(1,'transparent');
+      ctx.beginPath();ctx.arc(tg.x,tg.y,tg.r*1.5,0,Math.PI*2);ctx.fillStyle=grd;ctx.fill();
+      ctx.beginPath();ctx.arc(tg.x,tg.y,tg.r,0,Math.PI*2);ctx.fillStyle=`rgba(239,68,68,${alpha})`;ctx.fill();
+      ctx.beginPath();ctx.arc(tg.x,tg.y,tg.r*(1+age),0,Math.PI*2);
+      ctx.strokeStyle=`rgba(239,68,68,${alpha*0.6})`;ctx.lineWidth=2;ctx.stroke();
+    });
+    ctx.fillStyle='rgba(255,255,255,0.8)';ctx.font='bold 22px Syne,sans-serif';ctx.textAlign='center';
+    ctx.fillText('Score: '+fsGameScore,W/2,44);
+  }
+
+  fsAnim=requestAnimationFrame(()=>runFS(id));
+}
+
+function handleGameClick(e){
+  if(!fsRunning)return;
+  const rect=e.target.getBoundingClientRect();
+  const mx=e.clientX-rect.left, my=e.clientY-rect.top;
+  let hit=false;
+  fsTargets=fsTargets.filter(tg=>{
+    const d=Math.hypot(mx-tg.x,my-tg.y);
+    if(d<tg.r){ fsGameScore++; hit=true; return false; }
+    return true;
+  });
+  if(hit) document.getElementById('fsTimer').style.background='rgba(16,185,129,0.8)';
+  setTimeout(()=>document.getElementById('fsTimer').style.background='',200);
+}
+
+function drawFSDot(ctx,x,y,color,r){
+  const g=ctx.createRadialGradient(x,y,0,x,y,r*2);
+  g.addColorStop(0,color);g.addColorStop(1,'transparent');
+  ctx.beginPath();ctx.arc(x,y,r*2,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();
+  ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();
+}
+
+function showCompletion(){
+  const msg=document.getElementById('fsMsg');
+  msg.style.display='block';
+  const msgs=['🎉 Great job! Your eye muscles are warming up!','✅ Excellent! You completed the exercise!','💪 Well done! Your eyes thank you!','🌟 Amazing focus! Keep up the good work!'];
+  msg.textContent=msgs[Math.floor(Math.random()*msgs.length)];
+}
+
+function closeFS(){
+  cancelAnimationFrame(fsAnim);
+  clearInterval(fsTimer);
+  document.getElementById('fsOverlay').classList.remove('open');
+  fsRunning=false;
+}
+
+function stopExercise(id){ /* mini card stop - handled by closeFS if fs is open */ }
+
+// Init previews
+setTimeout(initPreviews,100);
+</script>
+</body>
+</html>

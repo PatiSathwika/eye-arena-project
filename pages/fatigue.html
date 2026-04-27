@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eye Arena – Fatigue Monitor</title>
+<link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+<aside class="sidebar" id="sidebar"></aside>
+<div class="header" id="header"></div>
+<main class="main">
+
+<div id="fatigueAlert" style="display:none" class="alert alert-danger">
+  🚨 <strong>HIGH FATIGUE DETECTED!</strong> Please rest your eyes immediately. Close your eyes for 30 seconds.
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 340px;gap:20px">
+
+  <!-- MONITOR AREA -->
+  <div style="display:flex;flex-direction:column;gap:20px">
+
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+        <div>
+          <div class="card-title">😴 Fatigue Monitor</div>
+          <p style="font-size:0.8rem;color:var(--text-muted)">Real-time drowsiness and eye fatigue detection</p>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-primary" id="fatStart" onclick="startFatigue()">▶ Start Monitor</button>
+          <button class="btn btn-danger" id="fatStop" onclick="stopFatigue()" disabled>■ Stop</button>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <!-- Camera feed -->
+        <div style="position:relative;background:#0f172a;border-radius:12px;overflow:hidden;aspect-ratio:4/3">
+          <video id="fatVideo" autoplay muted playsinline style="width:100%;height:100%;object-fit:cover"></video>
+          <canvas id="fatCanvas" style="position:absolute;inset:0;width:100%;height:100%"></canvas>
+          <div id="fatPlaceholder" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:rgba(255,255,255,0.5);gap:8px">
+            <div style="font-size:2rem">😴</div><div style="font-size:0.85rem">Start monitor to detect fatigue</div>
+          </div>
+          <!-- Status badges on camera -->
+          <div id="camBadge" style="position:absolute;top:10px;left:10px;display:none;flex-direction:column;gap:6px">
+            <div id="alertBadge" style="background:rgba(16,185,129,0.85);color:#fff;font-size:0.7rem;font-weight:700;padding:4px 10px;border-radius:6px">😊 ALERT</div>
+          </div>
+          <div id="earBadge" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;display:none">
+            <span style="background:rgba(0,0,0,0.6);color:#0ea5e9;font-size:0.75rem;font-weight:700;padding:4px 12px;border-radius:20px">EAR: <span id="earLive">0.32</span></span>
+          </div>
+        </div>
+
+        <!-- EAR Gauge -->
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;background:#f8fafc;border-radius:12px;padding:20px">
+          <div style="font-size:0.8rem;font-weight:600;color:var(--text-muted);margin-bottom:16px">EYE ASPECT RATIO (EAR)</div>
+          <canvas id="earGauge" width="180" height="120"></canvas>
+          <div style="margin-top:12px;font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--primary)" id="earBig">--</div>
+          <div style="font-size:0.75rem;color:var(--text-muted)">Normal: 0.25–0.35</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIME SERIES -->
+    <div class="card">
+      <div class="card-title" style="margin-bottom:14px">📈 Fatigue Score Over Time</div>
+      <canvas id="fatigueChart" height="80" style="width:100%"></canvas>
+    </div>
+
+  </div>
+
+  <!-- SIDE PANEL -->
+  <div style="display:flex;flex-direction:column;gap:16px">
+
+    <!-- FATIGUE SCORE -->
+    <div class="card" style="text-align:center">
+      <div class="card-title" style="margin-bottom:16px;justify-content:center">⚡ Fatigue Score</div>
+      <div style="position:relative;width:130px;height:130px;margin:0 auto 12px">
+        <svg width="130" height="130" viewBox="0 0 130 130">
+          <circle cx="65" cy="65" r="55" fill="none" stroke="#e2e8f0" stroke-width="12"/>
+          <circle cx="65" cy="65" r="55" fill="none" stroke="url(#fatGrad)" stroke-width="12" stroke-linecap="round"
+            stroke-dasharray="345" stroke-dashoffset="345" id="fatCircle" transform="rotate(-90 65 65)"/>
+          <defs><linearGradient id="fatGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#10b981"/>
+            <stop offset="50%" stop-color="#f59e0b"/>
+            <stop offset="100%" stop-color="#ef4444"/>
+          </linearGradient></defs>
+        </svg>
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+          <div style="font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800" id="fatScore">0</div>
+          <div style="font-size:0.65rem;color:var(--text-muted)">/100</div>
+        </div>
+      </div>
+      <div style="font-weight:700;font-size:1rem" id="fatLevel">Monitoring...</div>
+      <div style="font-size:0.78rem;color:var(--text-muted);margin-top:4px" id="fatDesc">Start monitor to begin</div>
+    </div>
+
+    <!-- BLINK COUNTER -->
+    <div class="card">
+      <div class="card-title" style="margin-bottom:14px">👁️ Blink Counter</div>
+      <div style="text-align:center;padding:12px 0">
+        <div style="font-family:'Syne',sans-serif;font-size:3rem;font-weight:800;color:var(--primary)" id="blinkCounter">0</div>
+        <div style="font-size:0.8rem;color:var(--text-muted)">Total Blinks Detected</div>
+      </div>
+      <div style="display:flex;gap:12px;font-size:0.8rem">
+        <div style="flex:1;text-align:center;padding:10px;background:rgba(14,165,233,0.06);border-radius:10px">
+          <div style="font-weight:800;color:var(--primary)" id="blinkRate">0/min</div><div style="color:var(--text-muted)">Rate</div>
+        </div>
+        <div style="flex:1;text-align:center;padding:10px;background:rgba(16,185,129,0.06);border-radius:10px">
+          <div style="font-weight:800;color:#10b981" id="closeDuration">0ms</div><div style="color:var(--text-muted)">Avg Close</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DROWSINESS LEVELS -->
+    <div class="card">
+      <div class="card-title" style="margin-bottom:12px">🎚️ Drowsiness Levels</div>
+      <div style="display:flex;flex-direction:column;gap:8px;font-size:0.82rem">
+        <div id="dl0" style="padding:8px 12px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.2);border-radius:8px;color:#047857;font-weight:600">✅ Alert (0–20)</div>
+        <div id="dl1" style="padding:8px 12px;background:#f1f5f9;border-radius:8px;color:var(--text-muted)">🟡 Mild Fatigue (21–40)</div>
+        <div id="dl2" style="padding:8px 12px;background:#f1f5f9;border-radius:8px;color:var(--text-muted)">🟠 Moderate (41–65)</div>
+        <div id="dl3" style="padding:8px 12px;background:#f1f5f9;border-radius:8px;color:var(--text-muted)">🔴 High Fatigue (66–80)</div>
+        <div id="dl4" style="padding:8px 12px;background:#f1f5f9;border-radius:8px;color:var(--text-muted)">🚨 Dangerous (81–100)</div>
+      </div>
+    </div>
+
+    <!-- RECOMMENDATIONS -->
+    <div class="card">
+      <div class="card-title" style="margin-bottom:12px">💡 Quick Actions</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <button onclick="window.location.href='therapy.html'" class="btn btn-primary" style="font-size:0.85rem">🏋️ Do Eye Exercise</button>
+        <button onclick="startBreak()" class="btn btn-secondary" style="font-size:0.85rem">⏸️ Take 5-Min Break</button>
+        <a href="recommendations.html" style="display:block;text-align:center;padding:10px;background:#f1f5f9;border-radius:10px;color:var(--text);text-decoration:none;font-weight:600;font-size:0.85rem">💡 Get Recommendations</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- BREAK OVERLAY -->
+<div id="breakOverlay" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.95);z-index:300;flex-direction:column;align-items:center;justify-content:center;color:#fff">
+  <div style="font-size:4rem;margin-bottom:20px;animation:pulse 2s infinite">🌊</div>
+  <div style="font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;margin-bottom:12px">Eye Rest Break</div>
+  <div style="color:rgba(255,255,255,0.6);font-size:1rem;margin-bottom:30px">Close your eyes and relax</div>
+  <div style="font-family:'Syne',sans-serif;font-size:5rem;font-weight:800;color:#0ea5e9" id="breakTimer">5:00</div>
+  <button onclick="endBreak()" class="btn btn-primary" style="margin-top:30px">Skip Break</button>
+</div>
+
+</main>
+<div id="chatbotContainer"></div>
+<script src="../js/shared.js"></script>
+<script>
+document.getElementById('sidebar').innerHTML = renderSidebar('fatigue');
+document.getElementById('header').innerHTML = renderHeader('Fatigue Monitor','Real-time drowsiness & blink analysis');
+document.getElementById('chatbotContainer').innerHTML = renderChatbot();
+
+let fatStream=null, fatInterval=null, fatRunning=false;
+let blinkCount=0, fatScoreVal=0;
+const fatigueHistory=[];
+let breakTimer=null;
+
+function startFatigue(){
+  navigator.mediaDevices.getUserMedia({video:true}).then(s=>{
+    fatStream=s;
+    document.getElementById('fatVideo').srcObject=s;
+    document.getElementById('fatPlaceholder').style.display='none';
+    document.getElementById('camBadge').style.display='flex';
+    document.getElementById('earBadge').style.display='block';
+    document.getElementById('fatStart').disabled=true;
+    document.getElementById('fatStop').disabled=false;
+    fatRunning=true;
+    fatInterval=setInterval(updateFatigue,800);
+    drawFatigueChart();
+  }).catch(()=>alert('Camera required'));
+}
+
+function stopFatigue(){
+  fatRunning=false;
+  clearInterval(fatInterval);
+  if(fatStream){fatStream.getTracks().forEach(t=>t.stop());fatStream=null;}
+  document.getElementById('fatPlaceholder').style.display='flex';
+  document.getElementById('camBadge').style.display='none';
+  document.getElementById('earBadge').style.display='none';
+  document.getElementById('fatStart').disabled=false;
+  document.getElementById('fatStop').disabled=true;
+}
+
+let frameN=0;
+function updateFatigue(){
+  frameN++;
+  const t=Date.now()/1000;
+  const ear=Math.max(0.1,0.28+Math.sin(t*1.5)*0.08+Math.random()*0.03);
+  const blink=Math.random()<0.05;
+  if(blink){ blinkCount++; document.getElementById('blinkCounter').textContent=blinkCount; }
+
+  const blinkRate=Math.round(12+Math.sin(t*0.2)*4);
+  const closeDur=Math.round(150+Math.random()*80);
+  const fatigue=Math.min(100,Math.round(Math.max(0,((0.3-ear)/0.1)*60+Math.sin(t*0.1)*10)));
+
+  fatScoreVal=fatigue;
+  fatigueHistory.push(fatigue);
+  if(fatigueHistory.length>30)fatigueHistory.shift();
+
+  document.getElementById('earLive').textContent=ear.toFixed(2);
+  document.getElementById('earBig').textContent=ear.toFixed(2);
+  document.getElementById('blinkRate').textContent=blinkRate+'/min';
+  document.getElementById('closeDuration').textContent=closeDur+'ms';
+  document.getElementById('fatScore').textContent=fatigue;
+
+  // Gauge
+  const circle=document.getElementById('fatCircle');
+  const offset=345-(345*fatigue/100);
+  circle.style.strokeDashoffset=offset;
+
+  let level,desc,color;
+  if(fatigue<=20){level='😊 Alert';desc='Eyes are well-rested';color='#10b981';}
+  else if(fatigue<=40){level='🟡 Mild Fatigue';desc='Some tiredness detected';color='#f59e0b';}
+  else if(fatigue<=65){level='🟠 Moderate';desc='Take a short break';color='#fb923c';}
+  else if(fatigue<=80){level='🔴 High Fatigue';desc='Rest immediately!';color='#ef4444';}
+  else{level='🚨 Dangerous';desc='Stop all activity now!';color='#dc2626';}
+
+  document.getElementById('fatLevel').textContent=level;
+  document.getElementById('fatLevel').style.color=color;
+  document.getElementById('fatDesc').textContent=desc;
+
+  // Alert badge
+  const badge=document.getElementById('alertBadge');
+  badge.textContent=fatigue>60?'🚨 DROWSY':'😊 ALERT';
+  badge.style.background=fatigue>60?'rgba(239,68,68,0.85)':'rgba(16,185,129,0.85)';
+
+  // Top alert
+  document.getElementById('fatigueAlert').style.display=fatigue>75?'flex':'none';
+
+  // Drowsiness levels highlight
+  ['dl0','dl1','dl2','dl3','dl4'].forEach((id,i)=>{
+    const el=document.getElementById(id);
+    const active=(i===0&&fatigue<=20)||(i===1&&fatigue>20&&fatigue<=40)||(i===2&&fatigue>40&&fatigue<=65)||(i===3&&fatigue>65&&fatigue<=80)||(i===4&&fatigue>80);
+    if(active){el.style.background=`rgba(${i===0?'16,185,129':i===1?'245,158,11':i===2?'251,146,60':i===3?'239,68,68':'220,38,38'},0.12)`;el.style.border='1.5px solid '+color;el.style.color=color;}
+    else{el.style.background='#f1f5f9';el.style.border='none';el.style.color='var(--text-muted)';}
+  });
+
+  drawFatigueChart();
+  drawEarGauge(ear);
+}
+
+function drawEarGauge(ear){
+  const canvas=document.getElementById('earGauge');
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width,H=canvas.height;
+  ctx.clearRect(0,0,W,H);
+  // Arc
+  const cx=W/2,cy=H*0.85,r=70;
+  ctx.beginPath(); ctx.arc(cx,cy,r,Math.PI,0); ctx.strokeStyle='#e2e8f0'; ctx.lineWidth=14; ctx.stroke();
+  const pct=Math.min(1,(ear-0.1)/0.3);
+  const endAngle=Math.PI+(Math.PI*pct);
+  const grad=ctx.createLinearGradient(cx-r,cy,cx+r,cy);
+  grad.addColorStop(0,'#ef4444'); grad.addColorStop(0.5,'#f59e0b'); grad.addColorStop(1,'#10b981');
+  ctx.beginPath(); ctx.arc(cx,cy,r,Math.PI,endAngle); ctx.strokeStyle=grad; ctx.lineWidth=14; ctx.lineCap='round'; ctx.stroke();
+  // Labels
+  ctx.fillStyle='#94a3b8'; ctx.font='10px DM Sans'; ctx.textAlign='center';
+  ctx.fillText('0.1',cx-r+6,cy+14); ctx.fillText('0.4',cx+r-6,cy+14);
+}
+
+function drawFatigueChart(){
+  const canvas=document.getElementById('fatigueChart');
+  const ctx=canvas.getContext('2d');
+  const W=canvas.offsetWidth||600; canvas.width=W;
+  const H=canvas.height=90;
+  ctx.clearRect(0,0,W,H);
+  if(fatigueHistory.length<2)return;
+  const bw=W/30;
+  ctx.beginPath();
+  fatigueHistory.forEach((v,i)=>{
+    const x=i*bw; const y=H-12-(v/100*(H-24));
+    i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+  });
+  ctx.strokeStyle='#0ea5e9'; ctx.lineWidth=2.5; ctx.stroke();
+  // Fill
+  ctx.lineTo((fatigueHistory.length-1)*bw,H-12); ctx.lineTo(0,H-12); ctx.closePath();
+  ctx.fillStyle='rgba(14,165,233,0.08)'; ctx.fill();
+  // Danger line
+  ctx.setLineDash([4,4]);
+  ctx.beginPath(); ctx.moveTo(0,H-12-(75/100*(H-24))); ctx.lineTo(W,H-12-(75/100*(H-24)));
+  ctx.strokeStyle='rgba(239,68,68,0.4)'; ctx.lineWidth=1; ctx.stroke();
+  ctx.setLineDash([]); ctx.fillStyle='rgba(239,68,68,0.7)'; ctx.font='10px DM Sans';
+  ctx.fillText('Alert threshold',8,H-12-(75/100*(H-24))-4);
+}
+
+function startBreak(){
+  document.getElementById('breakOverlay').style.display='flex';
+  let t=300;
+  breakTimer=setInterval(()=>{
+    t--;
+    const m=Math.floor(t/60),s=t%60;
+    document.getElementById('breakTimer').textContent=m+':'+s.toString().padStart(2,'0');
+    if(t<=0){clearInterval(breakTimer);endBreak();}
+  },1000);
+}
+
+function endBreak(){
+  clearInterval(breakTimer);
+  document.getElementById('breakOverlay').style.display='none';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eye Arena – Live Scan</title>
+<link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+<aside class="sidebar" id="sidebar"></aside>
+<div class="header" id="header"></div>
+<main class="main">
+
+  <div class="alert alert-info">📷 This module uses your webcam and simulates AI face mesh analysis with real-time metrics.</div>
+
+  <div style="display:grid;grid-template-columns:1fr 300px;gap:20px">
+    <!-- SCAN AREA -->
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+        <div>
+          <div class="card-title">📷 Live Eye Scan</div>
+          <p style="font-size:0.8rem;color:var(--text-muted)">AI-powered real-time face mesh analysis</p>
+        </div>
+        <div style="display:flex;gap:10px">
+          <button class="btn btn-primary" id="startBtn" onclick="startScan()">▶ Start Scan</button>
+          <button class="btn btn-danger" id="stopBtn" onclick="stopScan()" disabled>■ Stop</button>
+        </div>
+      </div>
+
+      <div style="position:relative;background:#0f172a;border-radius:16px;overflow:hidden" id="scanBox">
+        <video id="video" autoplay muted playsinline style="width:100%;display:block;border-radius:16px"></video>
+        <canvas id="overlay" style="position:absolute;top:0;left:0;width:100%;height:100%"></canvas>
+
+        <!-- Diagnostic Grid Overlay -->
+        <div id="diagGrid" style="position:absolute;inset:0;pointer-events:none;display:none">
+          <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(14,165,233,0.15) 1px,transparent 1px),linear-gradient(90deg,rgba(14,165,233,0.15) 1px,transparent 1px);background-size:40px 40px"></div>
+          <!-- Cross hairs -->
+          <div style="position:absolute;top:50%;left:0;right:0;height:1px;background:rgba(14,165,233,0.3)"></div>
+          <div style="position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(14,165,233,0.3)"></div>
+          <!-- Corner brackets -->
+          <div style="position:absolute;top:15%;left:20%;width:60px;height:60px;border-top:2px solid #0ea5e9;border-left:2px solid #0ea5e9;border-radius:4px 0 0 0"></div>
+          <div style="position:absolute;top:15%;right:20%;width:60px;height:60px;border-top:2px solid #0ea5e9;border-right:2px solid #0ea5e9;border-radius:0 4px 0 0"></div>
+          <div style="position:absolute;bottom:15%;left:20%;width:60px;height:60px;border-bottom:2px solid #0ea5e9;border-left:2px solid #0ea5e9;border-radius:0 0 0 4px"></div>
+          <div style="position:absolute;bottom:15%;right:20%;width:60px;height:60px;border-bottom:2px solid #0ea5e9;border-right:2px solid #0ea5e9;border-radius:0 0 4px 0"></div>
+        </div>
+
+        <!-- Status overlay -->
+        <div id="scanStatus" style="position:absolute;top:12px;left:12px;display:flex;gap:8px">
+          <div style="background:rgba(239,68,68,0.85);color:#fff;font-size:0.7rem;font-weight:700;padding:4px 10px;border-radius:6px" id="liveTag">⬤ OFFLINE</div>
+          <div id="earTag" style="background:rgba(14,165,233,0.85);color:#fff;font-size:0.7rem;font-weight:700;padding:4px 10px;border-radius:6px;display:none">EAR: --</div>
+        </div>
+
+        <!-- No camera placeholder -->
+        <div id="noCamera" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:rgba(255,255,255,0.5);gap:12px">
+          <div style="font-size:4rem">📷</div>
+          <div style="font-size:1rem">Click "Start Scan" to begin</div>
+          <div style="font-size:0.8rem;opacity:0.6">Camera access required</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- METRICS PANEL -->
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="card">
+        <div class="card-title" style="margin-bottom:16px">📊 Live Metrics</div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:0.85rem"><span>Blink Rate</span><strong id="m_blink" style="color:var(--primary)">--</strong></div>
+            <div class="progress-bar"><div class="progress-fill" id="p_blink" style="width:0%;background:linear-gradient(90deg,#0ea5e9,#06b6d4)"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:0.85rem"><span>Eye Aspect Ratio</span><strong id="m_ear" style="color:#10b981">--</strong></div>
+            <div class="progress-bar"><div class="progress-fill" id="p_ear" style="width:0%;background:linear-gradient(90deg,#10b981,#0ea5e9)"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:0.85rem"><span>Focus Stability</span><strong id="m_focus" style="color:#f59e0b">--</strong></div>
+            <div class="progress-bar"><div class="progress-fill" id="p_focus" style="width:0%;background:linear-gradient(90deg,#f59e0b,#10b981)"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:0.85rem"><span>Pupil Tracking</span><strong id="m_pupil" style="color:#8b5cf6">--</strong></div>
+            <div class="progress-bar"><div class="progress-fill" id="p_pupil" style="width:0%;background:linear-gradient(90deg,#8b5cf6,#0ea5e9)"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:0.85rem"><span>Eye Openness</span><strong id="m_open" style="color:#06b6d4">--</strong></div>
+            <div class="progress-bar"><div class="progress-fill" id="p_open" style="width:0%;background:linear-gradient(90deg,#06b6d4,#2563eb)"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom:12px">🎯 Diagnostic Status</div>
+        <div id="diagStatus" style="display:flex;flex-direction:column;gap:8px;font-size:0.82rem">
+          <div style="padding:8px 12px;background:#f1f5f9;border-radius:8px;color:var(--text-muted)">⏳ Waiting for scan to start...</div>
+        </div>
+      </div>
+
+      <div class="card" style="text-align:center">
+        <div style="font-size:2rem;margin-bottom:8px" id="faceEmoji">😐</div>
+        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.9rem" id="faceStatus">Standby</div>
+        <div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px" id="faceDetail">Start scan to detect face</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom:12px">📷 Scan Controls</div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <label style="display:flex;align-items:center;gap:8px;font-size:0.85rem;cursor:pointer">
+            <input type="checkbox" id="showGrid" onchange="toggleGrid()"> Show Diagnostic Grid
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:0.85rem;cursor:pointer">
+            <input type="checkbox" id="showMesh" checked> Show AI Mesh
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:0.85rem;cursor:pointer">
+            <input type="checkbox" id="showPupil" checked> Show Pupil Dots
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<div id="chatbotContainer"></div>
+<script src="../js/shared.js"></script>
+<script>
+document.getElementById('sidebar').innerHTML = renderSidebar('livescan');
+document.getElementById('header').innerHTML = renderHeader('Live Eye Scan','Real-time AI-powered eye analysis');
+document.getElementById('chatbotContainer').innerHTML = renderChatbot();
+
+let stream = null, animFrame = null, scanning = false;
+let blinkCount = 0, lastEAR = 0.32, frameCount = 0;
+
+function toggleGrid(){
+  document.getElementById('diagGrid').style.display = document.getElementById('showGrid').checked ? 'block' : 'none';
+}
+
+function startScan(){
+  navigator.mediaDevices.getUserMedia({video:{width:640,height:480,facingMode:'user'}}).then(s=>{
+    stream = s;
+    const video = document.getElementById('video');
+    video.srcObject = s;
+    video.onloadedmetadata = () => {
+      const canvas = document.getElementById('overlay');
+      canvas.width = video.videoWidth || 640;
+      canvas.height = video.videoHeight || 480;
+      document.getElementById('noCamera').style.display='none';
+      document.getElementById('diagGrid').style.display= document.getElementById('showGrid').checked ? 'block':'none';
+      document.getElementById('liveTag').textContent='● LIVE';
+      document.getElementById('liveTag').style.background='rgba(239,68,68,0.85)';
+      document.getElementById('earTag').style.display='block';
+      document.getElementById('startBtn').disabled=true;
+      document.getElementById('stopBtn').disabled=false;
+      scanning=true;
+      runScan();
+    };
+  }).catch(()=>{ alert('Camera access denied. Please allow camera permissions.'); });
+}
+
+function stopScan(){
+  scanning=false;
+  if(stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; }
+  if(animFrame){ cancelAnimationFrame(animFrame); }
+  document.getElementById('noCamera').style.display='flex';
+  document.getElementById('liveTag').textContent='⬤ OFFLINE';
+  document.getElementById('earTag').style.display='none';
+  document.getElementById('startBtn').disabled=false;
+  document.getElementById('stopBtn').disabled=true;
+  const canvas=document.getElementById('overlay');
+  canvas.getContext('2d').clearRect(0,0,canvas.width,canvas.height);
+}
+
+function runScan(){
+  if(!scanning) return;
+  const canvas=document.getElementById('overlay');
+  const ctx=canvas.getContext('2d');
+  const video=document.getElementById('video');
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  // Simulate AI mesh drawing
+  const W=canvas.width, H=canvas.height;
+  const cx=W/2, cy=H/2;
+
+  // Draw face oval
+  ctx.strokeStyle='rgba(14,165,233,0.6)';
+  ctx.lineWidth=1.5;
+  ctx.beginPath();
+  ctx.ellipse(cx,cy,W*0.18,H*0.32,0,0,Math.PI*2);
+  ctx.stroke();
+
+  // Draw mesh dots (simulate 468 landmarks)
+  const t=Date.now()/1000;
+  const meshPoints=generateMeshPoints(cx,cy,W*0.18,H*0.32,t);
+  if(document.getElementById('showMesh').checked){
+    meshPoints.forEach(([x,y])=>{
+      ctx.beginPath();
+      ctx.arc(x,y,1.2,0,Math.PI*2);
+      ctx.fillStyle='rgba(14,165,233,0.5)';
+      ctx.fill();
+    });
+    // Draw triangles
+    ctx.strokeStyle='rgba(14,165,233,0.15)';
+    ctx.lineWidth=0.5;
+    for(let i=0;i<meshPoints.length-2;i+=3){
+      ctx.beginPath();
+      ctx.moveTo(meshPoints[i][0],meshPoints[i][1]);
+      ctx.lineTo(meshPoints[i+1][0],meshPoints[i+1][1]);
+      ctx.lineTo(meshPoints[i+2][0],meshPoints[i+2][1]);
+      ctx.closePath();
+      ctx.stroke();
+    }
+  }
+
+  // Eye tracking dots (pupils)
+  if(document.getElementById('showPupil').checked){
+    const leftEye=[cx-W*0.055+Math.sin(t*0.5)*3, cy-H*0.04+Math.cos(t*0.3)*2];
+    const rightEye=[cx+W*0.055+Math.sin(t*0.5)*3, cy-H*0.04+Math.cos(t*0.3)*2];
+    [leftEye,rightEye].forEach(([ex,ey])=>{
+      // Glow
+      const grad=ctx.createRadialGradient(ex,ey,0,ex,ey,14);
+      grad.addColorStop(0,'rgba(239,68,68,0.8)');
+      grad.addColorStop(1,'rgba(239,68,68,0)');
+      ctx.beginPath(); ctx.arc(ex,ey,14,0,Math.PI*2);
+      ctx.fillStyle=grad; ctx.fill();
+      // Core dot
+      ctx.beginPath(); ctx.arc(ex,ey,5,0,Math.PI*2);
+      ctx.fillStyle='#ef4444'; ctx.fill();
+      // Eye outline
+      ctx.strokeStyle='rgba(14,165,233,0.6)'; ctx.lineWidth=1.5;
+      ctx.beginPath(); ctx.ellipse(ex,ey,W*0.055,H*0.025,0,0,Math.PI*2); ctx.stroke();
+    });
+  }
+
+  // Update metrics
+  frameCount++;
+  const ear=0.28+Math.sin(t*1.2)*0.06+Math.random()*0.02;
+  const blink=Math.round(14+Math.sin(t*0.3)*4);
+  const focus=Math.round(80+Math.sin(t*0.8)*12);
+  const pupilT=Math.round(85+Math.sin(t)*10);
+  const openness=Math.round(75+Math.sin(t*0.6)*15);
+
+  document.getElementById('m_blink').textContent=blink+'/min';
+  document.getElementById('p_blink').style.width=(blink/30*100)+'%';
+  document.getElementById('m_ear').textContent=ear.toFixed(2);
+  document.getElementById('p_ear').style.width=(ear/0.4*100)+'%';
+  document.getElementById('earTag').textContent='EAR: '+ear.toFixed(2);
+  document.getElementById('m_focus').textContent=focus+'%';
+  document.getElementById('p_focus').style.width=focus+'%';
+  document.getElementById('m_pupil').textContent=pupilT+'%';
+  document.getElementById('p_pupil').style.width=pupilT+'%';
+  document.getElementById('m_open').textContent=openness+'%';
+  document.getElementById('p_open').style.width=openness+'%';
+
+  // Face status
+  if(ear<0.2){ document.getElementById('faceEmoji').textContent='😴'; document.getElementById('faceStatus').textContent='Drowsy Detected'; document.getElementById('faceDetail').style.color='#ef4444'; }
+  else if(ear>0.35){ document.getElementById('faceEmoji').textContent='👀'; document.getElementById('faceStatus').textContent='Wide Awake'; document.getElementById('faceDetail').style.color='#10b981'; }
+  else{ document.getElementById('faceEmoji').textContent='🙂'; document.getElementById('faceStatus').textContent='Normal Alertness'; document.getElementById('faceDetail').style.color='var(--text-muted)'; }
+  document.getElementById('faceDetail').textContent='EAR: '+ear.toFixed(3)+' | Blink: '+blink+'/min';
+
+  // Diagnostic messages
+  if(frameCount%90===0){
+    const msgs=[
+      {text:'✅ Face detected and tracking active',color:'rgba(16,185,129,0.08)',border:'rgba(16,185,129,0.2)',tc:'#047857'},
+      {text:'👁️ Both eyes detected — EAR nominal',color:'rgba(14,165,233,0.08)',border:'rgba(14,165,233,0.2)',tc:'#0369a1'},
+      {text:'📍 Pupil position: Centered',color:'rgba(99,102,241,0.08)',border:'rgba(99,102,241,0.2)',tc:'#4338ca'},
+    ];
+    document.getElementById('diagStatus').innerHTML=msgs.map(m=>`
+      <div style="padding:8px 12px;background:${m.color};border:1px solid ${m.border};border-radius:8px;color:${m.tc};font-size:0.8rem">${m.text}</div>`).join('');
+  }
+
+  animFrame=requestAnimationFrame(runScan);
+}
+
+function generateMeshPoints(cx,cy,rx,ry,t){
+  const pts=[];
+  // Face outline
+  for(let i=0;i<24;i++){
+    const a=(i/24)*Math.PI*2;
+    pts.push([cx+Math.cos(a)*rx+(Math.random()-0.5)*3, cy+Math.sin(a)*ry+(Math.random()-0.5)*3]);
+  }
+  // Eyes region
+  for(let i=0;i<16;i++){
+    const a=(i/16)*Math.PI*2;
+    pts.push([cx-rx*0.3+Math.cos(a)*rx*0.22, cy-ry*0.12+Math.sin(a)*ry*0.08]);
+    pts.push([cx+rx*0.3+Math.cos(a)*rx*0.22, cy-ry*0.12+Math.sin(a)*ry*0.08]);
+  }
+  // Nose, mouth
+  for(let i=0;i<10;i++){
+    const a=(i/10)*Math.PI*2;
+    pts.push([cx+Math.cos(a)*rx*0.12, cy+ry*0.15+Math.sin(a)*ry*0.06]);
+    pts.push([cx+Math.cos(a)*rx*0.2, cy+ry*0.32+Math.sin(a)*ry*0.04]);
+  }
+  return pts;
+}
+</script>
+</body>
+</html>

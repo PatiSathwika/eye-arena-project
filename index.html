@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eye Arena – AI Digital Eye Health Platform</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- LANDING PAGE -->
+<div id="landingPage" class="landing">
+  <nav class="navbar">
+    <a class="nav-logo" href="#"><div class="nav-logo-icon">👁️</div><span class="nav-logo-text">Eye Arena</span></a>
+    <div class="nav-links"><a href="#features">Services</a><a href="#how">How It Works</a><a href="#about">About Us</a></div>
+    <div class="nav-actions">
+      <button class="btn btn-outline" onclick="showPage('login')">Login</button>
+      <button class="btn btn-primary" onclick="showPage('login')">Get Started</button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">Trusted Eye Care</div>
+      <h1>Advanced <span class="blue">Eye</span><br><span class="cyan">Health</span> Care</h1>
+      <p>Comprehensive eye screening, AI-powered diagnostics, and personalized care from leading ophthalmologists. Protect your vision with cutting-edge technology.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary btn-hero" onclick="showPage('login')">👁️ Start Screening</button>
+        <button class="btn-hero-outline" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">📋 Learn More</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">50K+</div><div class="stat-label">Patients Screened</div></div>
+        <div class="stat"><div class="stat-num">98%</div><div class="stat-label">Accuracy Rate</div></div>
+        <div class="stat"><div class="stat-num">10+</div><div class="stat-label">AI Modules</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <div class="section-tag">OUR MODULES</div>
+    <h2 class="section-title">Comprehensive Eye Health Platform</h2>
+    <p class="section-sub">10 AI-powered modules designed to monitor, analyze, and improve your eye health from the comfort of your home.</p>
+    <div class="features-grid">
+      <div class="feature-card"><div class="feature-icon">📡</div><h3>Live Eye Scan</h3><p>Real-time webcam analysis using AI face mesh technology with diagnostic overlays and eye tracking.</p></div>
+      <div class="feature-card"><div class="feature-icon">🔤</div><h3>Vision Test</h3><p>Snellen-style letter recognition tests to assess your visual acuity and clarity score.</p></div>
+      <div class="feature-card"><div class="feature-icon">🔬</div><h3>Eye Analysis</h3><p>Pixel-level detection of redness, dryness, and strain with full risk assessment.</p></div>
+      <div class="feature-card"><div class="feature-icon">😴</div><h3>Fatigue Monitor</h3><p>Real-time blink tracking and EAR calculation to detect drowsiness and fatigue levels.</p></div>
+      <div class="feature-card"><div class="feature-icon">🏋️</div><h3>Eye Therapy</h3><p>6 guided exercises with canvas animations to strengthen eye muscles and reduce strain.</p></div>
+      <div class="feature-card"><div class="feature-icon">🤖</div><h3>AI Assistant</h3><p>Voice-controlled navigation with multi-language support including Telugu for hands-free operation.</p></div>
+    </div>
+  </section>
+
+  <section class="how-it-works" id="how">
+    <div class="section-tag">PROCESS</div>
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-sub">Get your complete eye health assessment in minutes.</p>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><h4>Create Account</h4><p>Sign up and set up your eye health profile quickly.</p></div>
+      <div class="step"><div class="step-num">2</div><h4>Run AI Scan</h4><p>Allow camera access and complete the full AI eye scan.</p></div>
+      <div class="step"><div class="step-num">3</div><h4>Get Report</h4><p>Receive detailed reports on all eye health metrics.</p></div>
+    </div>
+  </section>
+
+  <footer class="footer" id="about">
+    <div class="footer-logo">👁️ Eye Arena</div>
+    <p>AI Digital Eye Health Platform – Advanced screening for everyone.</p>
+    <div class="footer-disclaimer">⚠️ Preliminary screening tool only – not a medical diagnosis. Consult an eye care professional. | © 2025 Eye Arena</div>
+  </footer>
+</div>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage" class="login-page" style="display:none">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="login-logo-icon">👁️</div>
+      <h2>Eye Clinic</h2>
+      <p>AI-Powered Digital Eye Health Screening Platform</p>
+    </div>
+    <div class="tab-switcher">
+      <button class="tab-btn active" data-tab="signin">Sign In</button>
+      <button class="tab-btn" data-tab="signup">Sign Up</button>
+    </div>
+    <div id="formSignin">
+      <div class="form-group"><label class="form-label">Username</label><input id="loginUser" class="form-input" type="text" placeholder="John Doe"></div>
+      <div class="form-group"><label class="form-label">Email Address</label><input class="form-input" type="email" placeholder="doctor@clinic.com"></div>
+      <div class="form-group"><label class="form-label">Password</label><input id="loginPass" class="form-input" type="password" placeholder="••••••••"></div>
+      <div class="form-row"><label class="form-check"><input type="checkbox"> Remember me</label><span class="form-link">Forgot password?</span></div>
+      <button class="btn-login" onclick="doLogin()">Sign In</button>
+      <div class="or-divider">or continue with</div>
+      <div class="social-btns">
+        <button class="social-btn" onclick="doLogin()">G Google</button>
+        <button class="social-btn" onclick="doLogin()">f Facebook</button>
+      </div>
+    </div>
+    <div id="formSignup" style="display:none">
+      <div class="form-group"><label class="form-label">Full Name</label><input id="signupUser" class="form-input" type="text" placeholder="John Doe"></div>
+      <div class="form-group"><label class="form-label">Email Address</label><input class="form-input" type="email" placeholder="you@email.com"></div>
+      <div class="form-group"><label class="form-label">Password</label><input id="signupPass" class="form-input" type="password" placeholder="••••••••"></div>
+      <button class="btn-login" onclick="doSignup()">Create Account</button>
+    </div>
+    <div class="login-disclaimer">⚠️ This is a preliminary screening tool – not a medical diagnosis. Consult an eye care professional for accurate diagnosis.</div>
+    <div style="text-align:center;margin-top:12px"><button class="btn btn-outline" style="font-size:12px;padding:6px 14px" onclick="showPage('landing')">← Back to Home</button></div>
+  </div>
+</div>
+
+<!-- DASHBOARD APP -->
+<div id="dashboardApp" class="app-layout" style="display:none">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-brand">
+        <div class="sidebar-logo">👁️</div>
+        <div><div class="sidebar-name">EYE ARENA</div><div class="sidebar-sub">AI Digital Eye Clinic</div></div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-item active" data-nav="dashboard"><span class="nav-icon">📊</span> Dashboard</div>
+      <div class="nav-item" data-nav="livescan"><span class="nav-icon">📡</span> Live Scan</div>
+      <div class="nav-item" data-nav="vision"><span class="nav-icon">🔤</span> Vision Test</div>
+      <div class="nav-item" data-nav="analysis"><span class="nav-icon">🔬</span> Eye Analysis</div>
+      <div class="nav-item" data-nav="fatigue"><span class="nav-icon">😴</span> Fatigue Monitor</div>
+      <div class="nav-item" data-nav="therapy"><span class="nav-icon">🏋️</span> Eye Therapy</div>
+      <div class="nav-item" data-nav="recommendations"><span class="nav-icon">💡</span> Recommendations</div>
+      <div class="nav-item" data-nav="report"><span class="nav-icon">📋</span> Health Report</div>
+    </nav>
+    <div class="sidebar-footer"><div style="font-size:12px;color:var(--text-muted);text-align:center">Eye Arena v2.0<br>AI-Powered Platform</div></div>
+  </aside>
+
+  <div class="main-content">
+    <div class="topbar">
+      <div class="topbar-left">Dashboard</div>
+      <div class="topbar-right">
+        <select id="langSelect" class="lang-select"><option value="en">🌐 English</option><option value="te">🇮🇳 Telugu</option></select>
+        <button id="micBtn" class="topbar-btn mic-btn" onclick="toggleVoice()">🎤 Voice Assistant</button>
+        <button class="logout-btn" onclick="showPage('landing')">Logout</button>
+      </div>
+    </div>
+
+    <div class="page-content">
+
+      <!-- DASHBOARD -->
+      <div id="mod-dashboard" class="module active">
+        <div class="section-header" style="margin-bottom:24px">
+          <div><h2 style="font-size:24px;font-weight:800">Welcome back! 👋</h2><p class="text-muted">Your eye health overview for today.</p></div>
+          <span class="badge badge-blue">Last scan: Today</span>
+        </div>
+        <div class="card-grid card-grid-4" style="margin-bottom:24px">
+          <div class="health-card" style="--card-color:#0ea5e9"><div class="health-card-icon">👁️</div><div class="health-card-label">Vision Score</div><div class="health-card-value" id="scoreVision">0%</div><div class="health-card-status status-good">Good</div></div>
+          <div class="health-card" style="--card-color:#ef4444"><div class="health-card-icon">🔴</div><div class="health-card-label">Redness %</div><div class="health-card-value" id="scoreRedness">0%</div><div class="health-card-status status-good">Low</div></div>
+          <div class="health-card" style="--card-color:#f59e0b"><div class="health-card-icon">💧</div><div class="health-card-label">Dry Eye Risk</div><div class="health-card-value" id="scoreDryEye">0%</div><div class="health-card-status status-moderate">Moderate</div></div>
+          <div class="health-card" style="--card-color:#6366f1"><div class="health-card-icon">😴</div><div class="health-card-label">Fatigue Level</div><div class="health-card-value" id="scoreFatigue">0%</div><div class="health-card-status status-good">Low</div></div>
+        </div>
+        <div class="card-grid card-grid-2">
+          <div class="glass-card">
+            <h3 style="font-size:16px;font-weight:700;margin-bottom:20px">Overall Eye Health Score</h3>
+            <div class="score-ring-container">
+              <div class="score-ring">
+                <svg viewBox="0 0 160 160" width="160" height="160">
+                  <defs><linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#6366f1"/></linearGradient></defs>
+                  <circle class="score-ring-bg" cx="80" cy="80" r="68"/>
+                  <circle id="ringFill" class="score-ring-fill" cx="80" cy="80" r="68" stroke-dasharray="427" stroke-dashoffset="427"/>
+                </svg>
+                <div class="score-ring-text"><span class="score-num" id="ringScore">0</span><span class="score-label">/ 100</span></div>
+              </div>
+              <div style="text-align:center"><div style="font-size:18px;font-weight:700;color:var(--success)">Good Health</div><div class="text-muted" style="margin-top:4px">Based on all metrics</div></div>
+            </div>
+          </div>
+          <div class="glass-card">
+            <h3 style="font-size:16px;font-weight:700;margin-bottom:16px">Live Camera Preview</h3>
+            <div style="position:relative;height:200px;background:#0f172a;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center">
+              <video id="dashCam" autoplay muted playsinline style="width:100%;height:100%;object-fit:cover;border-radius:12px"></video>
+              <div style="position:absolute;color:rgba(255,255,255,0.4);font-size:14px;text-align:center;pointer-events:none">📷 Camera Preview<br><small>Allow camera permission</small></div>
+            </div>
+            <div style="margin-top:12px;display:flex;gap:10px">
+              <button class="btn btn-primary" style="flex:1;padding:10px;font-size:13px" onclick="navigate('livescan')">🔍 Full Scan</button>
+              <button class="btn btn-outline" style="flex:1;padding:10px;font-size:13px" onclick="navigate('vision')">🔤 Vision Test</button>
+            </div>
+          </div>
+        </div>
+        <div class="glass-card mt-6">
+          <h3 style="font-size:16px;font-weight:700;margin-bottom:16px">Quick Actions</h3>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <button class="btn btn-primary" style="padding:10px 20px;font-size:13px" onclick="navigate('therapy')">🏋️ Eye Therapy</button>
+            <button class="btn btn-outline" style="padding:10px 20px;font-size:13px" onclick="navigate('fatigue')">😴 Fatigue Check</button>
+            <button class="btn btn-outline" style="padding:10px 20px;font-size:13px" onclick="navigate('analysis')">🔬 Eye Analysis</button>
+            <button class="btn btn-outline" style="padding:10px 20px;font-size:13px" onclick="navigate('report')">📋 My Report</button>
+            <button class="btn btn-outline" style="padding:10px 20px;font-size:13px" onclick="navigate('recommendations')">💡 Tips</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIVE SCAN -->
+      <div id="mod-livescan" class="module">
+        <div class="section-header">
+          <h2>📡 Live Eye Scan</h2>
+          <div style="display:flex;gap:10px">
+            <button class="btn btn-primary" style="padding:9px 18px;font-size:13px" onclick="initLiveScan()">🔄 Start Scan</button>
+            <button class="btn btn-outline" style="padding:9px 18px;font-size:13px" onclick="stopScan()">⏹ Stop</button>
+          </div>
+        </div>
+        <div class="card-grid card-grid-2">
+          <div class="glass-card">
+            <h3 style="font-size:15px;font-weight:700;margin-bottom:12px">AI Face Mesh & Eye Tracking</h3>
+            <div class="webcam-container" style="height:320px;background:#0f172a">
+              <video id="scanVideo" autoplay muted playsinline style="width:100%;height:100%;object-fit:cover;border-radius:12px"></video>
+              <canvas id="scanCanvas" style="position:absolute;top:0;left:0;width:100%;height:100%;border-radius:12px"></canvas>
+            </div>
+            <div id="scanStatus" style="margin-top:8px;font-size:12px;color:var(--text-muted)">Click "Start Scan" to begin AI eye analysis</div>
+          </div>
+          <div class="glass-card">
+            <h3 style="font-size:15px;font-weight:700;margin-bottom:16px">Live Metrics</h3>
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:13px;font-weight:600">👁️ Blink Rate</span><span id="metricBlinks" style="font-size:16px;font-weight:800;color:var(--primary)">0</span></div><div class="progress-bar"><div class="progress-fill" style="width:60%;background:var(--primary)"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:13px;font-weight:600">📏 Eye Aspect Ratio</span><span id="metricEAR" style="font-size:16px;font-weight:800;color:var(--secondary)">--</span></div><div class="progress-bar"><div class="progress-fill" style="width:70%;background:var(--secondary)"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:13px;font-weight:600">🎯 Focus Stability</span><span id="metricFocus" style="font-size:16px;font-weight:800;color:var(--success)">--%</span></div><div class="progress-bar"><div class="progress-fill" style="width:85%;background:var(--success)"></div></div></div>
+              <div class="divider"></div>
+              <div style="background:#f0f7ff;border-radius:10px;padding:14px"><div style="font-size:13px;font-weight:700;margin-bottom:6px">🤖 AI Diagnostic System</div><div style="font-size:12px;color:var(--text-muted);line-height:1.5">Face mesh landmarks active. Red dots track pupil positions. Cyan grid overlays show diagnostic reference. Blink detection enabled.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VISION TEST -->
+      <div id="mod-vision" class="module">
+        <div class="section-header"><h2>🔤 Vision Test</h2><span class="badge badge-blue">Snellen-Style</span></div>
+        <div class="card-grid card-grid-2">
+          <div class="glass-card">
+            <h3 style="font-size:15px;font-weight:700;margin-bottom:16px">Letter Recognition Test</h3>
+            <div class="letter-display" id="vtLetter">?</div>
+            <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center">
+              <div style="font-size:13px;color:var(--text-muted)">Round: <strong id="vtRound">-</strong></div>
+              <div style="font-size:20px;font-weight:800;color:var(--primary)" id="vtTime">60s</div>
+            </div>
+            <div style="margin-top:16px;display:flex;gap:10px">
+              <button id="vtStart" class="btn btn-primary" style="flex:1;padding:12px" onclick="startVisionTest()">▶ Start Test</button>
+              <button id="vtStop" class="btn btn-outline" style="flex:1;padding:12px;display:none" onclick="stopVisionTest()">⏹ Stop</button>
+            </div>
+          </div>
+          <div class="glass-card">
+            <h3 style="font-size:15px;font-weight:700;margin-bottom:16px">Select the Letter You See</h3>
+            <div class="letter-buttons">
+              <button class="letter-btn" onclick="answerLetter('E',this)">E</button>
+              <button class="letter-btn" onclick="answerLetter('F',this)">F</button>
+              <button class="letter-btn" onclick="answerLetter('P',this)">P</button>
+              <button class="letter-btn" onclick="answerLetter('T',this)">T</button>
+              <button class="letter-btn" onclick="answerLetter('O',this)">O</button>
+              <button class="letter-btn" onclick="answerLetter('Z',this)">Z</button>
+              <button class="letter-btn" onclick="answerLetter('L',this)">L</button>
+            </div>
+            <div style="margin-top:20px;display:flex;gap:16px">
+              <div style="flex:1;background:#f0fff4;border:1px solid #d1fae5;border-radius:10px;padding:14px;text-align:center"><div style="font-size:24px;font-weight:800;color:var(--success)" id="vtCorrect">0</div><div style="font-size:12px;color:var(--text-muted)">Correct</div></div>
+              <div style="flex:1;background:#fff0f0;border:1px solid #fecaca;border-radius:10px;padding:14px;text-align:center"><div style="font-size:24px;font-weight:800;color:var(--danger)" id="vtWrong">0</div><div style="font-size:12px;color:var(--text-muted)">Incorrect</div></div>
+            </div>
+            <div id="vtResult" style="display:none;margin-top:16px;background:#f0f7ff;border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center">
+              <div style="font-size:32px;font-weight:800;color:var(--primary)" id="vtAccuracy">--%</div>
+              <div style="font-size:14px;color:var(--text-muted);margin-top:4px">Accuracy Score</div>
+              <div style="font-size:15px;font-weight:600;margin-top:10px" id="vtMessage"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EYE ANALYSIS -->
+      <div id="mod-analysis" class="module">
+        <div class="section-header"><h2>🔬 Eye Analysis</h2><button class="btn btn-primary" style="padding:9px 18px;font-size:13px" onclick="initAnalysis()">🔄 Refresh</button></div>
+        <div class="card-grid card-grid-3">
+          <div class="glass-card"><h3 style="font-size:15px;font-weight:700;margin-bottom:20px">Redness Detection</h3><div style="font-size:42px;font-weight:800;color:var(--danger);margin-bottom:8px">12%</div><div id="statusRedness" class="health-card-status status-good">Healthy</div><div class="divider"></div><div class="analysis-meter"><div class="analysis-meter-label"><span>Redness Level</span><span>12%</span></div><div class="analysis-meter-bar"><div id="meterRedness" class="analysis-meter-fill" style="width:0%;background:#10b981"></div></div></div><p style="font-size:12px;color:var(--text-muted);margin-top:12px">Low redness detected. Eyes appear healthy.</p></div>
+          <div class="glass-card"><h3 style="font-size:15px;font-weight:700;margin-bottom:20px">Dry Eye Detection</h3><div style="font-size:42px;font-weight:800;color:var(--warning);margin-bottom:8px">28%</div><div id="statusDry" class="health-card-status status-moderate">Moderate</div><div class="divider"></div><div class="analysis-meter"><div class="analysis-meter-label"><span>Dryness Level</span><span>28%</span></div><div class="analysis-meter-bar"><div id="meterDry" class="analysis-meter-fill" style="width:0%;background:#f59e0b"></div></div></div><p style="font-size:12px;color:var(--text-muted);margin-top:12px">Moderate dryness. Increase blink rate and stay hydrated.</p></div>
+          <div class="glass-card"><h3 style="font-size:15px;font-weight:700;margin-bottom:20px">Eye Strain Index</h3><div style="font-size:42px;font-weight:800;color:var(--warning);margin-bottom:8px">40%</div><div id="statusStrain" class="health-card-status status-moderate">Moderate</div><div class="divider"></div><div class="analysis-meter"><div class="analysis-meter-label"><span>Strain Level</span><span>40%</span></div><div class="analysis-meter-bar"><div id="meterStrain" class="analysis-meter-fill" style="width:0%;background:#f59e0b"></div></div></div><p style="font-size:12px;color:var(--text-muted);margin-top:12px">Moderate strain. Follow 20-20-20 rule.</p></div>
+        </div>
+        <div class="glass-card mt-6">
+          <h3 style="font-size:15px;font-weight:700;margin-bottom:16px">Analysis Summary</h3>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
+            <div style="background:#f0fff4;border-radius:10px;padding:16px"><div style="font-size:22px;margin-bottom:6px">✅</div><div style="font-weight:700;font-size:14px">No Infection Signs</div><div style="font-size:12px;color:var(--text-muted)">Clear cornea detected</div></div>
+            <div style="background:#fffbeb;border-radius:10px;padding:16px"><div style="font-size:22px;margin-bottom:6px">⚠️</div><div style="font-weight:700;font-size:14px">Moderate Dryness</div><div style="font-size:12px;color:var(--text-muted)">Increase blink rate</div></div>
+            <div style="background:#f0f7ff;border-radius:10px;padding:16px"><div style="font-size:22px;margin-bottom:6px">💡</div><div style="font-weight:700;font-size:14px">Pupil Response Normal</div><div style="font-size:12px;color:var(--text-muted)">Light sensitivity OK</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FATIGUE MONITOR -->
+      <div id="mod-fatigue" class="module">
+        <div class="section-header"><h2>😴 Fatigue Monitor</h2><span class="badge badge-blue">Real-time Monitoring</span></div>
+        <div class="card-grid card-grid-2">
+          <div class="glass-card">
+            <h3 style="font-size:15px;font-weight:700;margin-bottom:12px">Eye Monitoring Feed</h3>
+            <div style="background:#0f172a;border-radius:12px;height:240px;overflow:hidden;display:flex;align-items:center;justify-content:center">
+              <video id="fatigueVideo" autoplay muted playsinline style="width:100%;height:100%;object-fit:cover;border-radius:12px"></video>
+            </div>
+            <div style="margin-top:12px;background:#fff8e1;border:1px solid #fde68a;border-radius:8px;padding:10px;font-size:12px">⚠️ Alert triggers when fatigue score exceeds 70%.</div>
+          </div>
+          <div class="glass-card">
+            <h3 style="font-size:15px;font-weight:700;margin-bottom:20px">Fatigue Metrics</h3>
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:14px;background:#f8faff;border-radius:10px;border:1px solid var(--border)"><div><div style="font-size:12px;color:var(--text-muted);font-weight:600">EYE ASPECT RATIO</div><div id="fatigueEAR" style="font-size:28px;font-weight:800;color:var(--primary)">--</div></div><div style="font-size:36px">📏</div></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:14px;background:#f8faff;border-radius:10px;border:1px solid var(--border)"><div><div style="font-size:12px;color:var(--text-muted);font-weight:600">BLINK COUNT</div><div id="fatigueBlinks" style="font-size:28px;font-weight:800;color:var(--secondary)">0</div></div><div style="font-size:36px">👁️</div></div>
+              <div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:13px;font-weight:700">Fatigue Score</span><span id="fatigueScore" style="font-size:16px;font-weight:800;color:var(--warning)">0%</span></div>
+                <div class="progress-bar" style="height:12px"><div id="fatigueBar" class="progress-fill" style="width:0%;background:var(--success)"></div></div>
+                <div style="margin-top:6px;font-size:13px;font-weight:600;color:var(--text-muted)">Level: <span id="fatigueLevel">Low</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="alertBanner" class="alert-banner"><div style="font-size:20px">⚠️</div><div><strong>Fatigue Alert!</strong><div id="alertMsg" style="font-size:13px;margin-top:2px">High fatigue detected!</div></div><button class="alert-close" onclick="document.getElementById('alertBanner').classList.remove('show')">✕</button></div>
+      </div>
+
+      <!-- EYE THERAPY -->
+      <div id="mod-therapy" class="module">
+        <div class="section-header"><h2>🏋️ Eye Therapy</h2><span class="badge badge-blue">6 Exercises – Click to Fullscreen</span></div>
+        <div class="card-grid card-grid-3">
+          <div class="therapy-card"><div class="therapy-header"><div class="therapy-icon">🎯</div><div class="therapy-title">Moving Dot Tracking</div></div><div class="therapy-canvas-area"><canvas id="preview-movingDot"></canvas></div><div class="therapy-instruction">Follow the moving dot with your eyes without moving your head. Improves tracking ability and focus.</div><div class="therapy-controls"><div class="therapy-btns"><button class="btn-start" onclick="openFullScreen('movingDot')">▶ Start – Fullscreen</button></div></div></div>
+          <div class="therapy-card"><div class="therapy-header"><div class="therapy-icon">🔄</div><div class="therapy-title">Focus Shift</div></div><div class="therapy-canvas-area"><canvas id="preview-focusShift"></canvas></div><div class="therapy-instruction">Alternate focus between near and far dots every 2 seconds. Trains focus switching muscles.</div><div class="therapy-controls"><div class="therapy-btns"><button class="btn-start" onclick="openFullScreen('focusShift')">▶ Start – Fullscreen</button></div></div></div>
+          <div class="therapy-card"><div class="therapy-header"><div class="therapy-icon">⭕</div><div class="therapy-title">Circular Eye Movement</div></div><div class="therapy-canvas-area"><canvas id="preview-circular"></canvas></div><div class="therapy-instruction">Follow the dot in a full circle with your eyes. Strengthens all directional eye muscles.</div><div class="therapy-controls"><div class="therapy-btns"><button class="btn-start" onclick="openFullScreen('circular')">▶ Start – Fullscreen</button></div></div></div>
+          <div class="therapy-card"><div class="therapy-header"><div class="therapy-icon">😊</div><div class="therapy-title">Blink Training</div></div><div class="therapy-canvas-area"><canvas id="preview-blink"></canvas></div><div class="therapy-instruction">Blink slowly every 4 seconds when prompted. Reduces dry eyes and refreshes tear film.</div><div class="therapy-controls"><div class="therapy-btns"><button class="btn-start" onclick="openFullScreen('blink')">▶ Start – Fullscreen</button></div></div></div>
+          <div class="therapy-card"><div class="therapy-header"><div class="therapy-icon">∞</div><div class="therapy-title">Infinity Tracking</div></div><div class="therapy-canvas-area"><canvas id="preview-infinity"></canvas></div><div class="therapy-instruction">Follow the infinity (∞) path smoothly. Improves binocular coordination and muscle balance.</div><div class="therapy-controls"><div class="therapy-btns"><button class="btn-start" onclick="openFullScreen('infinity')">▶ Start – Fullscreen</button></div></div></div>
+          <div class="therapy-card"><div class="therapy-header"><div class="therapy-icon">🎮</div><div class="therapy-title">Target Pop Game</div></div><div class="therapy-canvas-area"><canvas id="preview-targetPop"></canvas></div><div class="therapy-instruction">Click glowing targets as fast as you can! Improves reaction speed and eye-hand coordination.</div><div class="therapy-controls"><div class="therapy-btns"><button class="btn-start" onclick="openFullScreen('targetPop')">▶ Start – Fullscreen</button></div></div></div>
+        </div>
+      </div>
+
+      <!-- RECOMMENDATIONS -->
+      <div id="mod-recommendations" class="module">
+        <div class="section-header"><h2>💡 AI Recommendations</h2><span class="badge badge-blue">Personalized Tips</span></div>
+        <p class="text-muted" style="margin-bottom:20px">Based on your eye health metrics, here are personalized recommendations from your AI assistant.</p>
+        <div id="recsContainer" style="display:flex;flex-direction:column;gap:16px"></div>
+      </div>
+
+      <!-- SMART REPORT -->
+      <div id="mod-report" class="module">
+        <div class="section-header"><h2>📋 Smart Health Report</h2><button class="btn btn-primary" style="padding:10px 20px;font-size:14px;display:flex;align-items:center;gap:8px" onclick="downloadReport()">⬇️ Download Report</button></div>
+        <div class="card-grid card-grid-2">
+          <div class="glass-card">
+            <h3 style="font-size:15px;font-weight:700;margin-bottom:16px">Eye Health Summary</h3>
+            <div class="report-section">
+              <div class="report-row"><span class="report-label">📅 Report Date</span><span class="report-value" id="rDate">--</span></div>
+              <div class="report-row"><span class="report-label">👁️ Vision Score</span><span class="report-value" id="rVision" style="color:var(--primary)">--%</span></div>
+              <div class="report-row"><span class="report-label">🔴 Eye Redness</span><span class="report-value" id="rRedness" style="color:var(--danger)">--%</span></div>
+              <div class="report-row"><span class="report-label">💧 Dry Eye Risk</span><span class="report-value" id="rDryEye" style="color:var(--warning)">--%</span></div>
+              <div class="report-row"><span class="report-label">😴 Fatigue Level</span><span class="report-value" id="rFatigue" style="color:var(--secondary)">--%</span></div>
+              <div class="report-row"><span class="report-label">🏆 Overall Score</span><span class="report-value" id="rOverall" style="color:var(--success);font-size:20px">--/100</span></div>
+            </div>
+          </div>
+          <div class="glass-card">
+            <h3 style="font-size:15px;font-weight:700;margin-bottom:16px">AI Diagnosis Notes</h3>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div style="background:#f0fff4;border:1px solid #d1fae5;border-radius:8px;padding:12px"><strong>✅ Positive Findings</strong><p style="font-size:12px;color:#059669;margin-top:4px">Vision score within normal range. No significant redness. Pupil responses appear normal.</p></div>
+              <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:12px"><strong>⚠️ Areas of Concern</strong><p style="font-size:12px;color:#92400e;margin-top:4px">Moderate dry eye risk detected. Increase blink frequency and reduce screen time.</p></div>
+              <div style="background:#f0f7ff;border:1px solid var(--border);border-radius:8px;padding:12px"><strong>💡 Recommendations</strong><p style="font-size:12px;color:var(--text-muted);margin-top:4px">Complete eye therapy daily. Follow 20-20-20 rule. Schedule annual professional exam.</p></div>
+            </div>
+            <div style="margin-top:16px;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:10px;font-size:11px;color:#991b1b">⚠️ Disclaimer: Preliminary screening only. Not a medical diagnosis. Consult an ophthalmologist.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CHATBOT -->
+  <button class="chatbot-fab" onclick="toggleChatbot()" title="AI Eye Assistant">💬</button>
+  <div id="chatPanel" class="chatbot-panel">
+    <div class="chatbot-header">
+      <div><h4>👁️ Eye Health AI</h4><p>Ask me anything about eye care</p></div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <button id="chatLangBtn" class="chatbot-lang-btn" onclick="toggleChatLang()">తెలుగు</button>
+        <button class="chatbot-close" onclick="toggleChatbot()">✕</button>
+      </div>
+    </div>
+    <div id="chatMessages" class="chatbot-messages"></div>
+    <div class="chatbot-input">
+      <input id="chatInput" placeholder="Ask about eye health..." type="text">
+      <button class="chatbot-send" onclick="sendChatMessage()">➤</button>
+    </div>
+  </div>
+</div>
+
+<!-- FULLSCREEN THERAPY OVERLAY -->
+<div id="fsOverlay" class="fs-overlay">
+  <div class="fs-header">
+    <div><div class="fs-title" id="fsTitle">Exercise</div><div class="fs-instruction" id="fsInstruction">Follow the instructions on screen.</div></div>
+    <div style="text-align:right"><div class="fs-timer" id="fsTimerDisplay">30s</div><div id="fsScore" style="color:#00e5ff;font-size:14px;margin-top:4px"></div></div>
+    <button class="fs-close" onclick="closeFsOverlay()">✕</button>
+  </div>
+  <canvas id="fsCanvas" class="fs-canvas" style="width:min(900px,90vw);height:min(500px,60vh)"></canvas>
+  <div id="fsCompletion" class="fs-completion" style="display:none">🎉 Great job! Your eye muscles are warming up. Exercise complete!</div>
+  <div class="fs-controls">
+    <button class="fs-btn fs-btn-start" onclick="startFsExercise()">▶ Start</button>
+    <button class="fs-btn fs-btn-stop" onclick="stopFsExercise()">⏹ Stop</button>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

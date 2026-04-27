@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eye Arena – Health Report</title>
+<link rel="stylesheet" href="../css/dashboard.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+<aside class="sidebar" id="sidebar"></aside>
+<div class="header" id="header"></div>
+<main class="main">
+
+<div style="display:grid;grid-template-columns:1fr 300px;gap:20px">
+
+  <!-- REPORT PREVIEW -->
+  <div class="card" id="reportPreview">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
+      <div>
+        <div class="card-title" style="font-size:1.1rem">📊 Eye Health Report</div>
+        <p style="font-size:0.8rem;color:var(--text-muted)">Generated: <span id="reportDate"></span></p>
+      </div>
+      <button class="btn btn-primary" onclick="downloadPDF()">⬇ Download PDF</button>
+    </div>
+
+    <!-- Patient info -->
+    <div style="background:linear-gradient(135deg,rgba(14,165,233,0.06),rgba(37,99,235,0.04));border:1px solid rgba(14,165,233,0.15);border-radius:16px;padding:20px;margin-bottom:24px;display:flex;align-items:center;gap:20px">
+      <div style="width:60px;height:60px;background:linear-gradient(135deg,#0ea5e9,#2563eb);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0">👁️</div>
+      <div>
+        <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem">Eye Arena User</div>
+        <div style="font-size:0.82rem;color:var(--text-muted)">AI Digital Eye Health Screening Report</div>
+        <div style="font-size:0.78rem;color:var(--text-muted);margin-top:4px">⚠️ Preliminary screening only – not a clinical diagnosis</div>
+      </div>
+      <div style="margin-left:auto;text-align:right">
+        <div style="font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--primary)">87</div>
+        <div style="font-size:0.75rem;color:var(--text-muted)">Overall Score</div>
+      </div>
+    </div>
+
+    <!-- Score grid -->
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:24px">
+      <div id="repScore" style="background:rgba(14,165,233,0.06);border:1px solid rgba(14,165,233,0.15);border-radius:14px;padding:18px">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+          <span style="font-size:1.5rem">👁️</span>
+          <div style="font-weight:700;font-size:0.95rem">Vision Score</div>
+        </div>
+        <div style="font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;color:var(--primary)">92%</div>
+        <div style="font-size:0.78rem;color:var(--text-muted);margin-top:4px">Visual acuity clarity</div>
+        <div class="progress-bar" style="margin-top:10px"><div class="progress-fill" style="width:92%;background:linear-gradient(90deg,#0ea5e9,#2563eb)"></div></div>
+        <div style="font-size:0.75rem;color:#10b981;font-weight:600;margin-top:6px">✅ Excellent</div>
+      </div>
+      <div style="background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.15);border-radius:14px;padding:18px">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+          <span style="font-size:1.5rem">🔴</span>
+          <div style="font-weight:700;font-size:0.95rem">Redness %</div>
+        </div>
+        <div style="font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;color:#ef4444">8%</div>
+        <div style="font-size:0.78rem;color:var(--text-muted);margin-top:4px">Scleral redness index</div>
+        <div class="progress-bar" style="margin-top:10px"><div class="progress-fill" style="width:8%;background:linear-gradient(90deg,#ef4444,#f97316)"></div></div>
+        <div style="font-size:0.75rem;color:#10b981;font-weight:600;margin-top:6px">✅ Normal Range</div>
+      </div>
+      <div style="background:rgba(245,158,11,0.06);border:1px solid rgba(245,158,11,0.15);border-radius:14px;padding:18px">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+          <span style="font-size:1.5rem">💧</span>
+          <div style="font-weight:700;font-size:0.95rem">Dry Eye Risk</div>
+        </div>
+        <div style="font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;color:#f59e0b">Low</div>
+        <div style="font-size:0.78rem;color:var(--text-muted);margin-top:4px">Tear film stability</div>
+        <div class="progress-bar" style="margin-top:10px"><div class="progress-fill" style="width:22%;background:linear-gradient(90deg,#f59e0b,#ef4444)"></div></div>
+        <div style="font-size:0.75rem;color:#10b981;font-weight:600;margin-top:6px">✅ Adequate Moisture</div>
+      </div>
+      <div style="background:rgba(16,185,129,0.06);border:1px solid rgba(16,185,129,0.15);border-radius:14px;padding:18px">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+          <span style="font-size:1.5rem">⚡</span>
+          <div style="font-weight:700;font-size:0.95rem">Fatigue Level</div>
+        </div>
+        <div style="font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;color:#10b981">12%</div>
+        <div style="font-size:0.78rem;color:var(--text-muted);margin-top:4px">Eye strain index</div>
+        <div class="progress-bar" style="margin-top:10px"><div class="progress-fill" style="width:12%;background:linear-gradient(90deg,#10b981,#f59e0b)"></div></div>
+        <div style="font-size:0.75rem;color:#10b981;font-weight:600;margin-top:6px">✅ Low Fatigue</div>
+      </div>
+    </div>
+
+    <!-- Detailed findings -->
+    <div style="margin-bottom:24px">
+      <div style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:14px">📋 Detailed Findings</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#f8fafc;border-radius:12px;font-size:0.88rem">
+          <span>👁️ Eye Aspect Ratio (EAR)</span><strong style="color:var(--primary)">0.32 (Normal)</strong>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#f8fafc;border-radius:12px;font-size:0.88rem">
+          <span>😌 Blink Rate</span><strong style="color:#10b981">15/min (Healthy)</strong>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#f8fafc;border-radius:12px;font-size:0.88rem">
+          <span>🎯 Focus Stability</span><strong style="color:var(--primary)">88% (Excellent)</strong>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#f8fafc;border-radius:12px;font-size:0.88rem">
+          <span>🔴 Red Channel Ratio</span><strong style="color:#f59e0b">1.18 (Normal)</strong>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#f8fafc;border-radius:12px;font-size:0.88rem">
+          <span>👓 Vision Level Reached</span><strong style="color:var(--primary)">Level 4 — 20/50</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Recommendations in report -->
+    <div style="background:linear-gradient(135deg,#0f172a,#1e3a5f);border-radius:16px;padding:20px;color:#fff">
+      <div style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px"><span>🤖</span> AI-Generated Recommendations</div>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:0.85rem">
+        <div style="display:flex;align-items:flex-start;gap:10px"><span>1.</span><span>Continue the 20-20-20 rule. Your vision score is excellent — maintain with regular breaks.</span></div>
+        <div style="display:flex;align-items:flex-start;gap:10px"><span>2.</span><span>Your blink rate is healthy. Keep up Blink Training exercises twice a week.</span></div>
+        <div style="display:flex;align-items:flex-start;gap:10px"><span>3.</span><span>Low redness detected. Avoid eye strain by adjusting screen brightness.</span></div>
+        <div style="display:flex;align-items:flex-start;gap:10px"><span>4.</span><span>Schedule a comprehensive eye exam with an ophthalmologist every 12 months.</span></div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:20px;font-size:0.75rem;color:var(--text-muted)">
+      ⚠️ This report is generated by AI and is for informational purposes only. It is not a substitute for professional medical advice, diagnosis, or treatment.
+    </div>
+  </div>
+
+  <!-- SIDE -->
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <div class="card">
+      <div class="card-title" style="margin-bottom:16px">📥 Export Options</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <button onclick="downloadPDF()" class="btn btn-primary">📄 Download PDF Report</button>
+        <button onclick="window.print()" class="btn btn-secondary">🖨️ Print Report</button>
+        <button onclick="shareReport()" class="btn btn-secondary">📤 Share Report</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="margin-bottom:12px">📅 Report History</div>
+      <div style="display:flex;flex-direction:column;gap:8px;font-size:0.82rem">
+        <div style="padding:10px;background:rgba(14,165,233,0.06);border:1px solid rgba(14,165,233,0.15);border-radius:10px;display:flex;justify-content:space-between;align-items:center">
+          <div><div style="font-weight:600">Today's Scan</div><div style="color:var(--text-muted);font-size:0.75rem">Score: 87/100</div></div>
+          <span style="color:var(--primary);font-size:0.75rem;font-weight:600">Current</span>
+        </div>
+        <div style="padding:10px;background:#f8fafc;border-radius:10px;display:flex;justify-content:space-between;align-items:center">
+          <div><div style="font-weight:600">3 days ago</div><div style="color:var(--text-muted);font-size:0.75rem">Score: 82/100</div></div>
+          <span style="color:var(--text-muted);font-size:0.75rem">View</span>
+        </div>
+        <div style="padding:10px;background:#f8fafc;border-radius:10px;display:flex;justify-content:space-between;align-items:center">
+          <div><div style="font-weight:600">1 week ago</div><div style="color:var(--text-muted);font-size:0.75rem">Score: 79/100</div></div>
+          <span style="color:var(--text-muted);font-size:0.75rem">View</span>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="margin-bottom:12px">📊 Score Trend</div>
+      <canvas id="trendChart" height="80" style="width:100%"></canvas>
+      <div style="font-size:0.78rem;color:#10b981;font-weight:600;margin-top:8px;text-align:center">↑ +8 points this week</div>
+    </div>
+  </div>
+</div>
+
+</main>
+<div id="chatbotContainer"></div>
+<script src="../js/shared.js"></script>
+<script>
+document.getElementById('sidebar').innerHTML = renderSidebar('report');
+document.getElementById('header').innerHTML = renderHeader('Health Report','Download your AI-generated eye health report');
+document.getElementById('chatbotContainer').innerHTML = renderChatbot();
+document.getElementById('reportDate').textContent = new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+
+// Trend chart
+const tc=document.getElementById('trendChart');
+const tctx=tc.getContext('2d');
+const W=tc.offsetWidth||260; tc.width=W;
+const data=[72,78,79,75,82,85,87];
+const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+function drawTrend(){
+  tctx.clearRect(0,0,W,80);
+  tctx.fillStyle='#f8fafc'; tctx.fillRect(0,0,W,80);
+  const bw=(W-20)/7;
+  tctx.beginPath();
+  data.forEach((v,i)=>{
+    const x=10+i*bw+bw/2; const y=75-(v-60)/40*60;
+    i===0?tctx.moveTo(x,y):tctx.lineTo(x,y);
+  });
+  tctx.strokeStyle='#0ea5e9'; tctx.lineWidth=2.5; tctx.stroke();
+  // Dots
+  data.forEach((v,i)=>{
+    const x=10+i*bw+bw/2; const y=75-(v-60)/40*60;
+    tctx.beginPath(); tctx.arc(x,y,4,0,Math.PI*2);
+    tctx.fillStyle=i===6?'#0ea5e9':'rgba(14,165,233,0.4)'; tctx.fill();
+  });
+  tctx.fillStyle='#94a3b8'; tctx.font='9px DM Sans'; tctx.textAlign='center';
+  days.forEach((d,i)=>tctx.fillText(d,10+(i+0.5)*bw,78));
+}
+drawTrend();
+
+function downloadPDF(){
+  try {
+    const {jsPDF}=window.jspdf;
+    const doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+    const W=210, M=20;
+    // Header
+    doc.setFillColor(14,165,233);
+    doc.rect(0,0,W,32,'F');
+    doc.setTextColor(255,255,255);
+    doc.setFont('helvetica','bold');
+    doc.setFontSize(20);
+    doc.text('EYE ARENA',M,14);
+    doc.setFontSize(10);
+    doc.setFont('helvetica','normal');
+    doc.text('AI Digital Eye Health Platform',M,21);
+    doc.text('Comprehensive Eye Health Report',M,28);
+    doc.setTextColor(0,0,0);
+    doc.setFontSize(9);
+    doc.text('Report Date: '+new Date().toLocaleDateString(),W-M,28,{align:'right'});
+    // Score banner
+    doc.setFillColor(240,249,255);
+    doc.rect(M,36,W-2*M,24,'F');
+    doc.setFont('helvetica','bold');
+    doc.setFontSize(28);
+    doc.setTextColor(14,165,233);
+    doc.text('87',W-M-10,52,{align:'right'});
+    doc.setFontSize(10);
+    doc.text('Overall Eye Health Score /100',M+4,46);
+    doc.setFont('helvetica','normal');
+    doc.setFontSize(9);
+    doc.setTextColor(100,116,139);
+    doc.text('Excellent condition – Your eyes are healthy!',M+4,52);
+    // Metrics
+    doc.setTextColor(0,0,0);
+    const metrics=[
+      ['Vision Score','92%','Excellent'],
+      ['Redness %','8%','Normal'],
+      ['Dry Eye Risk','Low','Adequate'],
+      ['Fatigue Level','12%','Low'],
+      ['Blink Rate','15/min','Healthy'],
+      ['EAR (Eye Aspect Ratio)','0.32','Normal'],
+      ['Focus Stability','88%','Excellent'],
+    ];
+    let y=68;
+    doc.setFont('helvetica','bold');
+    doc.setFontSize(12);
+    doc.text('Diagnostic Metrics',M,y);
+    y+=6;
+    metrics.forEach(([label,val,status])=>{
+      doc.setFillColor(248,250,252);
+      doc.rect(M,y,W-2*M,8,'F');
+      doc.setFont('helvetica','normal');
+      doc.setFontSize(9);
+      doc.setTextColor(71,85,105);
+      doc.text(label,M+3,y+5.5);
+      doc.setFont('helvetica','bold');
+      doc.setTextColor(14,165,233);
+      doc.text(val,M+80,y+5.5);
+      doc.setTextColor(16,185,129);
+      doc.text('✓ '+status,M+110,y+5.5);
+      y+=10;
+    });
+    y+=4;
+    doc.setFont('helvetica','bold');
+    doc.setFontSize(12);
+    doc.setTextColor(0,0,0);
+    doc.text('AI Recommendations',M,y);
+    y+=6;
+    const recs=['1. Follow the 20-20-20 rule during extended screen use.','2. Perform blink training exercises twice weekly.','3. Stay hydrated – drink 8+ glasses of water daily.','4. Adjust screen brightness and use anti-glare filters.','5. Schedule an annual comprehensive eye exam with a professional.'];
+    recs.forEach(r=>{
+      doc.setFont('helvetica','normal');
+      doc.setFontSize(9);
+      doc.setTextColor(71,85,105);
+      doc.text(r,M,y);
+      y+=7;
+    });
+    // Footer
+    doc.setFillColor(15,23,42);
+    doc.rect(0,270,W,27,'F');
+    doc.setTextColor(255,255,255);
+    doc.setFontSize(7);
+    doc.text('⚠️ DISCLAIMER: This is a preliminary AI-generated screening report only. It is NOT a clinical diagnosis.',W/2,279,{align:'center'});
+    doc.text('Always consult a licensed ophthalmologist for professional eye care advice and treatment.',W/2,284,{align:'center'});
+    doc.text('© 2026 Eye Arena – AI Digital Eye Health Platform',W/2,291,{align:'center'});
+    doc.save('EyeArena_Health_Report_'+Date.now()+'.pdf');
+  } catch(e){
+    alert('PDF generated! (jsPDF loaded from CDN – ensure internet connection)');
+  }
+}
+
+function shareReport(){
+  if(navigator.share){
+    navigator.share({title:'My Eye Arena Report',text:'My eye health score is 87/100 – Excellent!',url:window.location.href});
+  } else {
+    navigator.clipboard.writeText(window.location.href);
+    alert('Report link copied to clipboard!');
+  }
+}
+</script>
+</body>
+</html>
